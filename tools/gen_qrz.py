@@ -30,7 +30,7 @@ T = {
             shown='diplomas', kCountry='País', kCont='Continente', kHdg='Rumo', kDist='Distância', kTop='Nível mais alto',
             certs='Certificados', kPeriod='Período', kMode='Modo', levels='NÍVEIS', site='Site do clube ↗',
             story='Conquistado em {n} etapas, de {a} a {b}.', story1='Conquistado em {a}.', sameC='MAIS DESTE PAÍS',
-            back='‹ Voltar ao mapa', why='POR QUE ESTÁ NO QUADRO', prevA='‹ Anterior', nextA='Próximo ›', tapLv='Toque num nível para ampliar.',
+            back='Voltar ao mapa', worked='Trabalhou PU2BRU?', lotw='Confirmar no LoTW', toTop='↑ Topo', why='POR QUE ESTÁ NO QUADRO', prevA='‹ Diploma anterior', nextA='Próximo diploma ›', tapLv='Toque num nível para ampliar.',
             dirs=['N', 'NE', 'L', 'SE', 'S', 'SO', 'O', 'NO'], loc='pt', world='Mundial', byCont='PAÍSES POR CONTINENTE', bandT='Diplomas conquistados a partir de Brasília', nAw='diplomas', nCt='países', nCo='continentes', nFar='o mais distante', seeHall='Ver o quadro de honra →', zoomEu='Ampliar a Europa', euT='Europa ampliada', sort='ORDEM', byClub='Por clube', az='A–Z', recent='Mais recentes'),
  'en': dict(map='Map', hall='Hall of fame', coll='Collection', full='Full site ↗', other='PT', otherL='pt',
             title='PU2BRU — awards', rot='HEADING', byHdg='COUNTRIES BY HEADING', from_='WHERE THEY CAME FROM', countries='countries',
@@ -40,7 +40,7 @@ T = {
             shown='awards', kCountry='Country', kCont='Continent', kHdg='Heading', kDist='Distance', kTop='Highest level',
             certs='Certificates', kPeriod='Period', kMode='Mode', levels='LEVELS', site='Club website ↗',
             story='Earned in {n} steps, from {a} to {b}.', story1='Earned on {a}.', sameC='MORE FROM THIS COUNTRY',
-            back='‹ Back to the map', why='WHY IT IS IN THE HALL OF FAME', prevA='‹ Previous', nextA='Next ›', tapLv='Tap a level to enlarge it.',
+            back='Back to the map', worked='Worked PU2BRU?', lotw='Confirm on LoTW', toTop='↑ Top', why='WHY IT IS IN THE HALL OF FAME', prevA='‹ Previous award', nextA='Next award ›', tapLv='Tap a level to enlarge it.',
             dirs=['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], loc='en', world='Worldwide', byCont='COUNTRIES BY CONTINENT', bandT='Awards earned from Brasília', nAw='awards', nCt='countries', nCo='continents', nFar='farthest', seeHall='See the hall of fame →', zoomEu='Zoom into Europe', euT='Europe, up close', sort='SORT', byClub='By club', az='A–Z', recent='Most recent'),
 }
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -101,8 +101,8 @@ CSS = r"""
 a{color:inherit}.mono,.lab{font-family:'Courier Prime','Courier New',monospace}.lab{font-size:12.5px;letter-spacing:.1em;color:#3F4D57;text-transform:uppercase}
 header{display:flex;align-items:center;gap:20px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--night);position:sticky;top:0;z-index:5}
 .brand{font-weight:700;font-size:19px;letter-spacing:.02em;text-decoration:none}.brand small{font:400 11px 'Courier Prime',monospace;color:var(--mute);margin-left:8px;letter-spacing:.08em}
-nav{display:flex;gap:4px;flex:1;justify-content:center}nav a{text-decoration:none;padding:8px 12px;color:var(--soft);border-bottom:2px solid transparent}
-nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);border-color:var(--ipe)}
+header nav{display:flex;gap:4px;flex:1;justify-content:center}header nav a{text-decoration:none;padding:8px 12px;color:var(--soft);border-bottom:2px solid transparent}
+header nav a:hover{color:var(--ink)}header nav a.on{color:var(--ink);border-color:var(--ipe)}
 .tools{display:flex;gap:10px;align-items:center}.btn{font:700 12px 'Courier Prime',monospace;letter-spacing:.08em;border:1.5px solid var(--ink);padding:7px 11px;text-decoration:none;background:var(--paper)}
 .btn:hover{background:var(--ink);color:#fff}.full{font-size:13px;color:var(--ipeT);text-decoration:none;white-space:nowrap}.full:hover{text-decoration:underline}
 main{padding:24px;max-width:1400px;margin:0 auto}
@@ -163,15 +163,25 @@ svg.az a.on circle.p{fill:var(--ink)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
 .facts div{background:var(--paper);padding:10px 12px}.facts div:last-child:nth-child(odd){grid-column:1/-1}.facts .lab{font-size:11.5px}.facts b{display:block;font-weight:500;margin-top:2px}
 .why{background:#FBF4E6;border-left:3px solid var(--ipe);padding:12px 14px;margin:16px 0}
-.navab{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.crumb{font-size:13px;color:var(--mute);text-decoration:none}.crumb:hover{color:var(--ink)}
+.navab{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.crumb{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);background:var(--paper);padding:8px 14px}
+.crumb::before{content:'←';color:var(--ipe);font-weight:700}.crumb:hover{background:var(--ink);color:#fff}.crumb:hover::before{color:#fff}
+.crumb.sec{border-color:var(--line2);font-weight:500}.crumb.sec::before{content:none}.crumb.sec:hover{background:var(--paper);color:var(--ipeT);border-color:var(--ink)}
+.crumbs.end{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:34px 24px 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;max-width:1400px;margin-left:auto;margin-right:auto}
+.foot h2{margin:0;font-size:30px;letter-spacing:-.02em}.foot .b{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.foot .b a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--line2);font-weight:600;font-size:14px;text-decoration:none;background:var(--paper)}
+.foot .b a:hover{border-color:var(--ink)}.foot .b a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.foot>div:last-child{margin-left:auto}.foot .big{font-size:96px;line-height:.8;font-weight:700;letter-spacing:-.05em;text-align:right}.foot .big i{font-style:normal;color:var(--ipe)}
+.foot .sig{font-family:'Courier Prime',monospace;font-size:12px;color:var(--mute);margin-top:14px;text-align:right}
 .cty{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:30px;align-items:start}.cty.eu{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
-footer{color:var(--mute);font-size:12px;text-align:center;padding:26px}
+
 @media (max-width:820px){.mapgrid{grid-template-columns:1fr 1fr}.mapbox{grid-column:1/-1;order:-1;max-width:560px;margin:0 auto;width:100%}}
 @media (max-width:700px){.award{grid-template-columns:1fr}}
 @media (max-width:900px){.cty,.cty.eu{grid-template-columns:1fr}.wall{grid-template-columns:repeat(2,1fr)}.w-hero,.w-a,.w-b,.w-c,.w-d,.w-s{grid-column:auto;grid-row:auto}.w-hero{grid-column:1/-1}h1{font-size:34px}}
 @media (max-width:640px){.band{grid-template-columns:1fr}.peek{justify-content:flex-start}.seeh{justify-self:start!important}}
-@media (max-width:640px){.peek a{width:96px}header{flex-wrap:wrap;padding:10px 14px;gap:8px}nav{order:3;width:100%;justify-content:flex-start}main{padding:16px}.mapgrid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr);gap:10px}.filters .lab{width:100%}.wallbg{margin:0 -16px}}
+@media (max-width:640px){.peek a{width:96px}header{flex-wrap:wrap;padding:10px 14px;gap:8px}header nav{order:3;width:100%;justify-content:flex-start}main{padding:16px}.mapgrid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr);gap:10px}.filters .lab{width:100%}.wallbg{margin:0 -16px}}
 """
 
 
@@ -180,6 +190,17 @@ def thumb(it, j, root, lazy=True):
     c, r = j % sc, j // sc
     return (f'<div class="thumb"><img src="{root}../../img/l/{it["k"]}.jpg" alt="" {"loading=\"lazy\"" if lazy else ""} '
             f'style="width:{sc*100}%;height:{sr*100}%;left:-{c*100}%;top:-{r*100}%"></div>')
+
+
+LINKS = [('LoTW', 'https://lotw.arrl.org/'), ('QRZ', 'https://www.qrz.com/db/PU2BRU'), ('WRL', 'https://app.worldradioleague.com/profile/PU2BRU'),
+         ('eQSL', 'https://www.eqsl.cc/Member.cfm?PU2BRU'), ('Club Log', 'https://clublog.org/dx-dash/PU2BRU?theme=light'), ('HRDLog', 'https://www.hrdlog.net/')]
+
+
+def footer(L):
+    t = T[L]
+    b = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{t["lotw"] if n == "LoTW" else n}</a>' for n, u in LINKS)
+    return (f'<footer class="foot"><div><h2>{t["worked"]}</h2><div class="b">{b}</div></div>'
+            f'<div><div class="big">73<i>.</i></div><div class="sig">PU2BRU · Bruno Oliveira · Brasília, DF · GH64</div></div></footer>')
 
 
 def page(L, rel, active, title, body, depth):
@@ -195,7 +216,7 @@ def page(L, rel, active, title, body, depth):
 <link rel="stylesheet" href="{root}../q.css?v={CSSV}"></head><body>
 <header><a class="brand" href="{root}index.html">PU2BRU<small>GH64 · BRASÍLIA</small></a><nav>{nav}</nav>
 <div class="tools"><a class="full" href="{full}" target="_blank" rel="noopener">{t["full"]}</a><a class="btn" href="{other}">{t["other"]}</a></div></header>
-<main>{body}</main><footer>PU2BRU · Brasília-DF · GH64</footer></body></html>'''
+<main>{body}</main>{footer(L)}</body></html>'''
 
 
 def write(L, rel, html_):
@@ -282,8 +303,9 @@ def build(L):
     side = max(bx1 - bx0, by1 - by0); cx, cy = (bx0 + bx1) / 2, (by0 + by1) / 2
     vb = (cx - side / 2, cy - side / 2, side, side)
     rows = ''.join(f'<a class="prow" href="country/{PSLUG[p["name"]]}.html"><span class="mono">{p["az"]:03d}°</span><b>{E(pn(p, L))}</b><span class="mono">{len(p["aw"])}</span></a>' for p in sorted(eu, key=lambda p: pn(p, L)))
-    body = f'''<a class="crumb" href="index.html">{t["back"]}</a><div class="cty eu" style="margin-top:12px"><div>{mapsvg(root, vb=vb, only='Europa')}</div>
-<div><div class="lab">{len(eu)} {t["countries"]}</div><h1>{t["euT"]}</h1><p class="sub">{t["hint"]}</p><div class="plist eul">{rows}</div></div></div>'''
+    cr = f'<a class="crumb" href="index.html">{t["back"]}</a>'
+    body = f'''<nav class="crumbs">{cr}</nav><div class="cty eu"><div>{mapsvg(root, vb=vb, only='Europa')}</div>
+<div><div class="lab">{len(eu)} {t["countries"]}</div><h1>{t["euT"]}</h1><p class="sub">{t["hint"]}</p><div class="plist eul">{rows}</div></div></div><nav class="crumbs end">{cr}</nav>'''
     write(L, 'europe.html', page(L, 'europe.html', 'map', f'{t["euT"]} — PU2BRU', body, 0))
 
     # ---------- países ----------
@@ -291,9 +313,10 @@ def build(L):
     for p in PINS:
         its = [BYK[k] for k in p['aw'] if k in BYK]
         cards = ''.join(card(it, L, root) for it in its)
-        body = f'''<a class="crumb" href="../index.html">{t["back"]}</a><div class="cty" style="margin-top:12px"><div>{mapsvg(root, sel=p)}</div>
+        cr = f'<a class="crumb" href="../index.html">{t["back"]}</a>' + (f'<a class="crumb sec" href="../europe.html">{t["euT"]}</a>' if p['ct'] == 'Europa' else '')
+        body = f'''<nav class="crumbs">{cr}</nav><div class="cty"><div>{mapsvg(root, sel=p)}</div>
 <div><div class="lab">{p["az"]:03d}° {dirn(p["az"], L)} · {num(p["km"], L)} km · {E(CTL(p["ct"], L))}</div><h1>{E(pn(p, L))}</h1>
-<p class="sub">{len(its)} {t["awards"] if len(its) != 1 else t["award"]}</p><div class="cards">{cards}</div></div></div>'''
+<p class="sub">{len(its)} {t["awards"] if len(its) != 1 else t["award"]}</p><div class="cards">{cards}</div></div></div><nav class="crumbs end">{cr}</nav>'''
         write(L, f'country/{PSLUG[p["name"]]}.html', page(L, f'country/{PSLUG[p["name"]]}.html', 'map', f'{pn(p, L)} — PU2BRU', body, 1))
 
     # ---------- quadro de honra ----------
@@ -378,12 +401,12 @@ def build(L):
         site = f'<p><a class="full" href="{E(it["site"])}" target="_blank" rel="noopener">{t["site"]}</a></p>' if it.get('site') else ''
         sel_css = ''.join(f'.award:has(#l{j}:target) .lvl{j}{{outline:3px solid var(--ipe);outline-offset:-1px}}' for j in range(n))
         sel_css += f'.award:not(:has(.lv:target)) .lvl{it["ti"]}{{outline:3px solid var(--ipe);outline-offset:-1px}}'
-        crumbs = (f'<a class="crumb" href="../country/{PSLUG[p["name"]]}.html">‹ {E(pn(p, L))}</a> <span class="crumb">·</span> ' if p else '') + f'<a class="crumb" href="../collection/k-{slug(it["c"])}-1.html">{"" if p else "‹ "}{E(NAMES.get(it["c"], it["c"]))}</a>'
-        body = f'''<style>{sel_css}</style>{crumbs}
+        crumbs = (f'<a class="crumb" href="../country/{PSLUG[p["name"]]}.html">{E(pn(p, L))}</a>' if p else '') + f'<a class="crumb{" sec" if p else ""}" href="../collection/k-{slug(it["c"])}-1.html">{E(NAMES.get(it["c"], it["c"]))}</a>'
+        body = f'''<style>{sel_css}</style><nav class="crumbs">{crumbs}</nav>
 <div class="award" style="margin-top:12px"><div><div class="stage">{stage}</div>{f'<div class="lab" style="margin-top:16px">{t["levels"]} · {n} — {t["tapLv"]}</div><div class="lvs">{lvs}</div>' if n > 1 else ''}</div>
 <div><div class="lab">{E(it["c"])} · {E(it["a"])}</div><h1>{E(it.get("nm") or it["a"])}</h1><p class="sub">{E(desc)}</p>{f'<p>{E(xtxt)}</p>' if xtxt else ''}
 <p class="mono" style="font-size:13px;color:var(--soft)">{E(story)}</p>{why}<div class="facts">{fh}</div>{site}</div></div>{more}
-<div class="navab"><a class="btn" href="{pv["k"]}.html">{t["prevA"]}</a><a class="btn" href="{nx["k"]}.html">{t["nextA"]}</a></div>'''
+<div class="navab"><nav class="crumbs" style="margin:0">{crumbs}</nav><div style="display:flex;gap:8px"><a class="btn" href="{pv["k"]}.html">{t["prevA"]}</a><a class="btn" href="{nx["k"]}.html">{t["nextA"]}</a></div></div>'''
         write(L, f'award/{k}.html', page(L, f'award/{k}.html', '', f'{it.get("nm") or it["a"]} — PU2BRU', body, 1))
 
 
