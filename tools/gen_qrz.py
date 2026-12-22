@@ -114,7 +114,20 @@ h1{font-size:44px;line-height:1.05;margin:6px 0 10px;letter-spacing:-.02em}h2{fo
 .plist summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:10px 6px;font-weight:500}.plist summary::-webkit-details-marker{display:none}
 .plist summary::before{content:'+';font-family:'Courier Prime',monospace;margin-right:8px;color:var(--ipe)}.plist details[open] summary::before{content:'–'}
 .plist summary span{font-family:'Courier Prime',monospace;color:var(--mute);margin-left:auto}.plist summary:hover{color:var(--ipeT)}
-.eul{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}@media (max-width:640px){.eul{grid-template-columns:1fr}}
+.eul{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}@media (max-width:640px),(pointer:coarse){.eul{grid-template-columns:1fr}}
+.ctiles{display:none}
+@media (pointer:coarse){
+ .mapbox,.zoom,.mapgrid aside .sub{display:none!important}
+ .ctiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}
+ .ctiles a{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line2);padding:14px 14px 12px;border-left:4px solid var(--ipe)}
+ .ctiles a b{display:block;font-size:18px;line-height:1.2}.ctiles a span{display:block;font-family:'Courier Prime',monospace;font-size:13px;color:var(--soft);margin-top:6px}
+ .ctiles a:active{background:var(--wall)}
+ .plist summary{padding:14px 6px;font-size:17px}.prow{padding:13px 6px;font-size:16px}
+ .cty>div:first-child{order:2;margin-top:10px}.cty svg.az{max-width:260px;margin:0 auto}.cty svg.az a{pointer-events:none}.cty.eu>div:first-child{display:none}
+ .crumb{padding:11px 16px;font-size:15px}.chip{padding:8px 12px;font-size:14px}
+ .lvs{grid-template-columns:repeat(3,1fr)}
+}
+@media (pointer:coarse) and (min-width:700px){html{zoom:2}}
 .band{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;background:var(--wall);margin:-24px -24px 22px;padding:18px 24px}
 .band h2{font-size:15px;font-weight:500;margin:0 0 8px;color:var(--soft)}.nums{display:flex;gap:26px;flex-wrap:wrap}.nums div b{display:block;font-size:28px;font-weight:700;line-height:1}.nums div span{font-size:13px;color:var(--soft)}
 .peek{display:flex;gap:10px;justify-content:flex-end}.peek a{display:block;width:118px;background:#2B2019;padding:5px;box-shadow:0 6px 14px rgba(40,25,10,.25);transition:transform .15s}.peek a:hover{transform:translateY(-3px)}.peek .mat{background:#F4EFE4;padding:4px}
@@ -177,11 +190,11 @@ svg.az a.on circle.p{fill:var(--ink)}
 .foot .sig{font-family:'Courier Prime',monospace;font-size:12px;color:var(--mute);margin-top:14px;text-align:right}
 .cty{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:30px;align-items:start}.cty.eu{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 
-@media (max-width:820px){.mapgrid{grid-template-columns:1fr 1fr}.mapbox{grid-column:1/-1;order:-1;max-width:560px;margin:0 auto;width:100%}}
-@media (max-width:700px){.award{grid-template-columns:1fr}}
-@media (max-width:900px){.cty,.cty.eu{grid-template-columns:1fr}.wall{grid-template-columns:repeat(2,1fr)}.w-hero,.w-a,.w-b,.w-c,.w-d,.w-s{grid-column:auto;grid-row:auto}.w-hero{grid-column:1/-1}h1{font-size:34px}}
-@media (max-width:640px){.band{grid-template-columns:1fr}.peek{justify-content:flex-start}.seeh{justify-self:start!important}}
-@media (max-width:640px){.peek a{width:96px}header{flex-wrap:wrap;padding:10px 14px;gap:8px}header nav{order:3;width:100%;justify-content:flex-start}main{padding:16px}.mapgrid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr);gap:10px}.filters .lab{width:100%}.wallbg{margin:0 -16px}}
+@media (max-width:820px),(pointer:coarse){.mapgrid{grid-template-columns:1fr 1fr}.mapbox{grid-column:1/-1;order:-1;max-width:560px;margin:0 auto;width:100%}}
+@media (max-width:700px),(pointer:coarse){.award{grid-template-columns:1fr}}
+@media (max-width:900px),(pointer:coarse){.cty,.cty.eu{grid-template-columns:1fr}.wall{grid-template-columns:repeat(2,1fr)}.w-hero,.w-a,.w-b,.w-c,.w-d,.w-s{grid-column:auto;grid-row:auto}.w-hero{grid-column:1/-1}h1{font-size:34px}}
+@media (max-width:640px),(pointer:coarse){.band{grid-template-columns:1fr}.peek{justify-content:flex-start}.seeh{justify-self:start!important}}
+@media (max-width:640px),(pointer:coarse){.peek a{width:96px}header{flex-wrap:wrap;padding:10px 14px;gap:8px}header nav{order:3;width:100%;justify-content:flex-start}main{padding:16px}.mapgrid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr);gap:10px}.filters .lab{width:100%}.wallbg{margin:0 -16px}}
 """
 
 
@@ -290,7 +303,10 @@ def build(L):
     farkm = max(p['km'] for p in PINS)
     band = f'''<section class="band"><div><h2>{t["bandT"]}</h2><div class="nums"><div><b>{len(IT)}</b><span>{t["nAw"]}</span></div><div><b>{len(PINS)}</b><span>{t["nCt"]}</span></div><div><b>6</b><span>{t["nCo"]}</span></div><div><b>{num(farkm, L)} km</b><span>{t["nFar"]}</span></div></div></div>
 <div class="peek">{peek}</div><a class="seeh" href="hall.html" style="grid-column:1/-1;justify-self:end">{t["seeHall"]}</a></section>'''
-    body = f'''{band}<div class="mapgrid"><div><div class="lab">{t["byCont"]} · {len(PINS)}</div><div class="plist" style="margin-top:10px">{det}</div></div>
+    tiles = ''.join(f'<a href="collection/c-{slug(CTE[c])}-1.html"><b>{E(CTL(c, L))}</b><span>{cnt[c][0]} {t["countries"]} · {cnt[c][1]} {t["awards"]}</span></a>' for c in sorted(CT, key=lambda c: -cnt[c][1]))
+    nw = len([it for it in IT if not it.get('ct')])
+    tiles += f'<a href="collection/c-none-1.html"><b>{t["world"]}</b><span>{nw} {t["awards"]}</span></a>'
+    body = f'''{band}<div class="ctiles">{tiles}</div><div class="mapgrid"><div><div class="lab">{t["byCont"]} · {len(PINS)}</div><div class="plist" style="margin-top:10px">{det}</div></div>
 <div class="mapbox">{mapsvg(root)}<a class="btn zoom" href="europe.html">⊕ {t["zoomEu"]}</a></div>
 <aside><div class="lab">{t["from_"]}</div><div class="big">{len(PINS)} {t["countries"]}</div><p class="sub" style="font-size:14px">{t["hint"]}</p>{bars}
 <div class="lab" style="margin-top:24px">{t["farthest"]}</div><div class="far">{far}</div></aside></div>'''
