@@ -107,16 +107,13 @@ def hall():
 
 
 def worldmap():
-    pins, tips = [], []
+    dots = []
     for i, p in enumerate(PINS):
         rr = 4.5 + min(len(p['aw']), 8) * .65
-        anchor = 'end' if p['x'] > 700 else ('start' if p['x'] < 180 else 'middle')
-        pins.append(f'<a class="pk{i}" href="{qlink("country/" + PSLUG[p["name"]] + ".html")}" target="_blank" rel="noopener"><title>{E(p["ne"])} · {len(p["aw"])}</title>'
-                    f'<circle class="pb-hit" cx="{p["x"]}" cy="{p["y"]}" r="{rr+7:.1f}"/><circle class="pb-pin" cx="{p["x"]}" cy="{p["y"]}" r="{rr:.1f}"/></a>')
-        tips.append(f'<text class="pb-tip pt{i}" x="{p["x"]}" y="{p["y"]-rr-7:.1f}" text-anchor="{anchor}">{E(p["ne"])} · {len(p["aw"])}</text>')
-    svg = (f'<svg class="pb-map" viewBox="0 0 880 880" role="img"><image href="{BASE}qrz/map-base.png" x="0" y="0" width="880" height="880"/>'
-           + ''.join(pins) + '<circle cx="440" cy="440" r="7" fill="#1E2A32"/><circle cx="440" cy="440" r="15" fill="none" stroke="#1E2A32" stroke-opacity=".4"/>'
-           + ''.join(tips) + '</svg>')
+        side = 'r' if p['x'] > 700 else ('l' if p['x'] < 180 else 'c')
+        dots.append(f'<a class="pb-dot pb-s{side}" href="{qlink("country/" + PSLUG[p["name"]] + ".html")}" target="_blank" rel="noopener" '
+                    f'style="left:{p["x"]/8.8:.2f}%;top:{p["y"]/8.8:.2f}%;width:{rr*2/8.8:.2f}%"><span>{bi(p["ne"], p["name"])} · {len(p["aw"])}</span></a>')
+    svg = (f'<div class="pb-map"><img src="{BASE}qrz/map-base.png" alt="">{"".join(dots)}<div class="pb-qth">&nbsp;</div></div>')
     far = sorted(PINS, key=lambda p: -p['km'])[:5]
     fr = ''.join(f'<li><b>{num(p["km"], "en")} km</b>{bi(p["ne"], p["name"])}<em>{p["az"]:03d}°</em></li>' for p in far)
     return f'''<div class="pb-pane pb-p2"><p class="pb-intro">{bi("An azimuthal map centred on Brasília: straight lines from the centre are the true short-path headings. Hover a dot for the country, click it for its awards.",
@@ -176,7 +173,7 @@ CSS = r"""
 .pb *{box-sizing:border-box}.pb p{margin:0}.pb h3{margin:0}
 .pb a{color:inherit!important;text-decoration:none!important}
 .pb img{border:0!important;max-width:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important}
-.pb-r{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0}
+.pb-r{display:none!important}
 .pb .pt{display:none}#pbL2:checked~.pb-in .en{display:none}#pbL2:checked~.pb-in .pt{display:inline}
 .pb label{cursor:pointer}
 .pb-k{display:block;font:700 11.5px 'Courier Prime','Courier New',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
@@ -222,10 +219,13 @@ CSS = r"""
 .pb-hmx{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ipe);padding:16px;margin-top:12px}.pb-hmx h3{font-size:22px;margin-bottom:6px}
 /* mapa */
 .pb-mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start}
-.pb-map{width:100%;height:auto;display:block}
-.pb-map .pb-hit{fill:transparent}.pb-map .pb-pin{fill:var(--ipe);stroke:#fff;stroke-width:1.3}
-.pb-map a:hover .pb-pin{fill:var(--ink);stroke-width:2.5}
-.pb-tip{opacity:0;pointer-events:none;font:700 15px 'Space Grotesk',Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.pb-map{position:relative;width:100%;aspect-ratio:1/1}.pb-map img{display:block;width:100%!important;height:auto!important;position:static!important}
+.pb-dot{position:absolute;aspect-ratio:1/1;transform:translate(-50%,-50%);z-index:1;border-radius:50%;background:var(--ipe);border:1.5px solid #fff;box-sizing:border-box}
+.pb-dot::before{content:'';position:absolute;inset:-60%;}
+.pb-dot span{display:none;position:absolute;bottom:130%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;font:700 12.5px 'Space Grotesk',Arial,sans-serif;padding:4px 8px;pointer-events:none}
+.pb-sr span{left:auto;right:0;transform:none}.pb-sl span{left:0;transform:none}
+.pb-dot:hover{z-index:5;background:var(--ink);transform:translate(-50%,-50%) scale(1.3)}.pb-dot:hover span{display:block}
+.pb-qth{position:absolute;left:50%;top:50%;width:1.7%;aspect-ratio:1/1;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);box-shadow:0 0 0 5px rgba(30,42,50,.18);font-size:0;line-height:0;overflow:hidden}
 .pb-far ol{list-style:none;margin:0;padding:0}.pb-far li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .pb-far li b{font:700 13px 'Courier Prime',monospace}.pb-far li em{font:12px 'Courier Prime',monospace;color:var(--mute);font-style:normal}
 /* continentes */
@@ -259,7 +259,7 @@ CSS = r"""
 @media (pointer:coarse) and (min-width:600px){.pb{zoom:1.9}}
 @media (pointer:coarse){.pb-p1 .pb-intro,.pb-wall,.pb-hd{display:none!important}.pb-hmob{display:block}.pb-tabs{display:grid;grid-template-columns:1fr 1fr;padding:0 8px}.pb-tabs label{text-align:center}.pb-wall{grid-template-columns:repeat(2,1fr)}.pb-wall .pb-f:nth-last-child(2){grid-column:auto}.pb-hd{grid-template-columns:1fr}.pb-lvs{grid-template-columns:repeat(3,1fr)}
  .pb-mapwrap{grid-template-columns:1fr}.pb-grid{grid-template-columns:repeat(2,1fr)}.pb-stats{grid-template-columns:repeat(2,auto)}.pb-cty ul,.pb-wl{columns:1}
- .pb-map a{pointer-events:none}.pb-tabs label{padding:14px 12px}.pb-call{font-size:38px}}
+ .pb-dot{pointer-events:none}.pb-tabs label{padding:14px 12px}.pb-call{font-size:38px}}
 """
 
 
@@ -267,7 +267,6 @@ def build():
     nH = len(WALLK)
     css = CSS
     css += ''.join(f'#pbH{n}:checked~.pb-in .pb-hd{n}{{display:grid}}#pbH{n}:checked~.pb-in label[for=pbH{n}] .pb-fr{{outline:3px solid var(--ipe);outline-offset:3px}}' for n in range(nH))
-    css += ''.join(f'.pb-map:has(.pk{i}:hover) .pt{i}{{opacity:1}}' for i in range(len(PINS)))
     radios = ('<input class="pb-r" type="radio" name="pbL" id="pbL1" checked><input class="pb-r" type="radio" name="pbL" id="pbL2">'
               + ''.join(f'<input class="pb-r" type="radio" name="pbT" id="pbT{i}"{" checked" if i == 1 else ""}>' for i in range(1, 5))
               + ''.join(f'<input class="pb-r" type="radio" name="pbH" id="pbH{n}"{" checked" if n == 0 else ""}>' for n in range(nH)))
