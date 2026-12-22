@@ -302,10 +302,6 @@ def build(L):
                     f'{filt(g)}<div class="cards" style="margin-top:18px">{"".join(card(it, L, root) for it in chunk)}</div>{pager}')
             write(L, f'collection/{g}-{pg}.html', page(L, f'collection/{g}-{pg}.html', 'coll', f'{t["coll"]} — PU2BRU', body, 1))
     shutil.copy(os.path.join(OUT, L, 'collection/all-1.html'), os.path.join(OUT, L, 'collection/index.html'))
-    # o link de idioma do index do acervo aponta para all-1 do outro idioma: ajusta
-    pth = os.path.join(OUT, L, 'collection/index.html')
-    open(pth, 'w').write(open(pth).read().replace(f'../../{t["otherL"]}/collection/all-1.html', f'../../{t["otherL"]}/collection/index.html'))
-
     # ---------- diplomas ----------
     root = '../'
     for idx, it in enumerate(ORDER):
