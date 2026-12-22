@@ -114,6 +114,7 @@ h1{font-size:44px;line-height:1.05;margin:6px 0 10px;letter-spacing:-.02em}h2{fo
 .plist summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:10px 6px;font-weight:500}.plist summary::-webkit-details-marker{display:none}
 .plist summary::before{content:'+';font-family:'Courier Prime',monospace;margin-right:8px;color:var(--ipe)}.plist details[open] summary::before{content:'–'}
 .plist summary span{font-family:'Courier Prime',monospace;color:var(--mute);margin-left:auto}.plist summary:hover{color:var(--ipeT)}
+.eul{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}@media (max-width:640px){.eul{grid-template-columns:1fr}}
 .band{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;background:var(--wall);margin:-24px -24px 22px;padding:18px 24px}
 .band h2{font-size:15px;font-weight:500;margin:0 0 8px;color:var(--soft)}.nums{display:flex;gap:26px;flex-wrap:wrap}.nums div b{display:block;font-size:28px;font-weight:700;line-height:1}.nums div span{font-size:13px;color:var(--soft)}
 .peek{display:flex;gap:10px;justify-content:flex-end}.peek a{display:block;width:118px;background:#2B2019;padding:5px;box-shadow:0 6px 14px rgba(40,25,10,.25);transition:transform .15s}.peek a:hover{transform:translateY(-3px)}.peek .mat{background:#F4EFE4;padding:4px}
@@ -191,7 +192,7 @@ def page(L, rel, active, title, body, depth):
     return f'''<!DOCTYPE html><html lang="{"pt-BR" if L == "pt" else "en"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}../q.css"></head><body>
+<link rel="stylesheet" href="{root}../q.css?v={CSSV}"></head><body>
 <header><a class="brand" href="{root}index.html">PU2BRU<small>GH64 · BRASÍLIA</small></a><nav>{nav}</nav>
 <div class="tools"><a class="full" href="{full}" target="_blank" rel="noopener">{t["full"]}</a><a class="btn" href="{other}">{t["other"]}</a></div></header>
 <main>{body}</main><footer>PU2BRU · Brasília-DF · GH64</footer></body></html>'''
@@ -282,7 +283,7 @@ def build(L):
     vb = (cx - side / 2, cy - side / 2, side, side)
     rows = ''.join(f'<a class="prow" href="country/{PSLUG[p["name"]]}.html"><span class="mono">{p["az"]:03d}°</span><b>{E(pn(p, L))}</b><span class="mono">{len(p["aw"])}</span></a>' for p in sorted(eu, key=lambda p: pn(p, L)))
     body = f'''<a class="crumb" href="index.html">{t["back"]}</a><div class="cty eu" style="margin-top:12px"><div>{mapsvg(root, vb=vb, only='Europa')}</div>
-<div><div class="lab">{len(eu)} {t["countries"]}</div><h1>{t["euT"]}</h1><p class="sub">{t["hint"]}</p><div class="plist" style="columns:2;column-gap:18px">{rows}</div></div></div>'''
+<div><div class="lab">{len(eu)} {t["countries"]}</div><h1>{t["euT"]}</h1><p class="sub">{t["hint"]}</p><div class="plist eul">{rows}</div></div></div>'''
     write(L, 'europe.html', page(L, 'europe.html', 'map', f'{t["euT"]} — PU2BRU', body, 0))
 
     # ---------- países ----------
@@ -386,9 +387,11 @@ def build(L):
         write(L, f'award/{k}.html', page(L, f'award/{k}.html', '', f'{it.get("nm") or it["a"]} — PU2BRU', body, 1))
 
 
+import hashlib
+TIPCSS = ''.join(f'.az:has(.k{i}:hover) .t{i},.az:has(.k{i}:focus) .t{i},.az:has(.k{i}.on) .t{i}{{opacity:1}}' for i in range(len(PINS)))
+CSSV = hashlib.md5((CSS + TIPCSS).encode()).hexdigest()[:8]
 if os.path.isdir(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
-TIPCSS = ''.join(f'.az:has(.k{i}:hover) .t{i},.az:has(.k{i}:focus) .t{i},.az:has(.k{i}.on) .t{i}{{opacity:1}}' for i in range(len(PINS)))
 open(os.path.join(OUT, 'q.css'), 'w').write(CSS + TIPCSS)
 open(os.path.join(OUT, 'index.html'), 'w').write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=en/index.html"><a href="en/index.html">PU2BRU</a>')
 for L in ('en', 'pt'): build(L)
