@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PU2BRU — diplomas</title>
+<meta name="claude:search" content="Portal de diplomas de radioamador do indicativo PU2BRU, em português e inglês. Um mapa azimutal centrado em Brasília mostra os países de onde vieram os diplomas; um quadro de honra com molduras destaca os clássicos e os mais difíceis; um acervo com filtros, busca e fichas reúne todos. Três temas claros (carta azimutal, Brasília modernista, painel de rádio), adaptado a celular e para incorporar no QRZ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-tema=b]{color-scheme:light;--night:#FBFAF7;--ocean:#FFFFFF;--line:#DCE3E6;--line2:#C3CFD5;--mute:#55646E;--soft:#3B4A54;--ink:#1E2A32;--ipe:#C8312B;--ipeT:#A72720;--onA:#FFFFFF;--paper:#FFFFFF;--pink:#1E2A32;--wall:#ECE6DA;--sea1:#E6F0F5;--sea2:#C7DDE8;--seaS:#8FB3C6;--land:#A8936A;--ring:#8FB3C6;--mapT:#3B4A54;--pinSel:#1E2A32;--hdr:rgba(251,250,247,.92)}
+:root[data-tema=a]{--night:#FFFFFF;--ocean:#FFFFFF;--line:#E1E4E8;--line2:#C9CED6;--mute:#5A6576;--soft:#34404F;--ink:#0F1B2D;--ipe:#1B3F8B;--ipeT:#1B3F8B;--onA:#FFFFFF;--paper:#F3F4F2;--pink:#0F1B2D;--wall:#EEEEEA;--sea1:#F5F7FB;--sea2:#E3EAF4;--seaS:#B9C7DD;--land:#5B6B86;--ring:#B9C7DD;--mapT:#34404F;--pinSel:#0F1B2D;--hdr:rgba(255,255,255,.92)}
+:root[data-tema=c]{--night:#E6E7E3;--ocean:#F4F4F1;--line:#CBCEC6;--line2:#B3B7AE;--mute:#5A615C;--soft:#3A413C;--ink:#1C211E;--ipe:#D9452B;--ipeT:#B5341D;--onA:#FFFFFF;--paper:#F4F4F1;--pink:#1C211E;--wall:#D6D7D0;--sea1:#53695E;--sea2:#3D5248;--seaS:#9DA39A;--land:#EFE6C8;--ring:#71877B;--mapT:#EFE6C8;--pinSel:#FFFFFF;--hdr:rgba(230,231,227,.92)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.5 'Space Grotesk',Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+.mono{font-family:'Courier Prime','Courier New',monospace}
+.lab{font-family:'Courier Prime','Courier New',monospace;font-size:11px;letter-spacing:.12em;color:var(--mute)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font-size:20px;letter-spacing:.04em}
+.nav{display:flex;gap:4px}
+.nav a,.nav button{display:inline-flex;align-items:center;height:40px;padding:0 12px;border:0;background:none;font-size:14px;color:var(--soft);text-decoration:none;cursor:pointer;border-radius:2px}
+.nav a:hover,.nav button:hover{color:var(--ink)}
+.nav [aria-current=true],.nav [aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ipe)}
+.utc{font-size:13px;color:var(--mute);white-space:nowrap}
+.full{display:none;font-size:13px;color:var(--ipeT);white-space:nowrap}
+.prefs{display:flex;align-items:center;gap:14px}
+.tema{display:flex;gap:6px}
+.tema button{width:26px;height:26px;padding:0;border:1px solid var(--line2);border-radius:50%;background:linear-gradient(135deg,var(--b) 50%,var(--a) 50%);cursor:pointer}
+.tema button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.langb{min-width:44px;height:32px;padding:0 8px;border:1px solid var(--ink);background:none;font-family:'Courier Prime',monospace;font-size:13px;font-weight:700;cursor:pointer}
+.langb:hover{background:var(--ink);color:var(--night)}
+@media (max-width:900px){.brand .mono,.utc{display:none}}
+@media (max-width:700px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:4px;row-gap:2px}.nav{order:3;width:100%;justify-content:space-between}.nav a,.nav button{padding:0 6px}html{scroll-padding-top:100px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#mapa"><b>PU2BRU</b><span class="mono" style="font-size:12px;color:var(--mute)">GH64 · BRASÍLIA</span></a>
+    <nav class="nav" id="nav" aria-label="Seções" data-ia="sections">
+      <a href="#mapa" data-s="mapa" data-i="nav_map">Mapa</a><a href="#parede" data-s="parede" data-i="nav_hon">Quadro de honra</a><a href="#acervo" data-s="acervo" data-i="nav_acv">Acervo</a>
+    </nav>
+    <div class="prefs"><span class="utc mono" id="utc"></span>
+      <div class="tema" id="temas" role="group" aria-label="Tema" data-ia="themeAria"><button data-t="b" style="--a:#C8312B;--b:#C7DDE8"></button><button data-t="a" style="--a:#1B3F8B;--b:#FFFFFF"></button><button data-t="c" style="--a:#D9452B;--b:#3D5248"></button></div>
+      <button class="langb" id="lang"></button></div>
+    <a class="full" id="full" href="https://pu2bru.pages.dev/" target="_blank" rel="noopener" data-i="full">Site completo ↗</a>
+  </div>
+</header>
+
+<!-- ===== MAPA ===== -->
+<style>
+#mapa{padding:20px 0 40px}
+.console{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:24px;align-items:start}
+.rotor .deg{font-size:32px;font-weight:500;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:6px}
+.rotor .sub{font-size:13px;color:var(--soft);margin-top:10px}
+.rotor .aim{font-size:20px;font-weight:500;margin-top:2px}
+.plist summary{list-style:none;cursor:default}
+.plist summary::-webkit-details-marker{display:none}
+.pfilter{width:100%;height:40px;margin:10px 0 6px;padding:0 12px;border:1px solid var(--line2);background:var(--ocean);font-size:16px}
+.prows{max-height:470px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.prow{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:14px;cursor:pointer}
+.prow:hover{background:var(--line)}.prow[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.prow .mono{font-size:12px;color:var(--mute);width:38px}.prow[aria-pressed=true] .mono{color:var(--ipe)}
+.mapbox{position:relative;max-width:800px;margin:0 auto;width:100%}
+#map{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.panel{border-left:1px solid var(--line);padding-left:24px;min-height:300px}
+.panel h3{margin:8px 0 0;font-size:36px;line-height:1;letter-spacing:-.02em}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:20px;max-height:600px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.mini{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.im{display:block;width:100%;aspect-ratio:440/311;background-color:var(--line);background-repeat:no-repeat}
+.mini b{display:block;font-size:13px;margin-top:6px}.mini span{font-size:11px;color:var(--mute)}
+.star{color:var(--ipeT)}
+.ghost{margin-top:20px;min-height:40px;padding:0 14px;border:1px solid var(--line2);background:none;color:var(--soft);font-size:13px;cursor:pointer}
+@media (max-width:1180px){
+  .console{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .mapbox{grid-column:1/-1;grid-row:1;max-width:680px}
+  .panel{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}
+  .rotor{border-top:1px solid var(--line);padding-top:18px}
+}
+@media (max-width:700px){
+  .console{grid-template-columns:minmax(0,1fr);gap:18px}
+  .rotor .deg{font-size:28px}
+  .prows{max-height:320px}
+  .plist:not([open]) .pbody{display:none}
+  .plist summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+  .plist summary::after{content:'＋';color:var(--ipe)}.plist[open] summary::after{content:'－'}
+  .panel h3{font-size:30px}
+  .pcards{grid-template-columns:1fr 1fr;max-height:none}
+}
+</style>
+<section id="mapa">
+  <div class="wrap console">
+    <div class="rotor">
+      <div class="lab" data-i="rotor">ROTOR</div>
+      <div class="deg" id="deg">000°</div>
+      <div class="sub mono" id="dsub"></div>
+      <div class="aim" id="aim"></div>
+      <details class="plist" id="plist" open>
+        <summary class="lab" style="margin-top:28px"><span><span data-i="byHdg">PAÍSES POR RUMO</span> · <span id="pcount"></span></span></summary>
+        <div class="pbody">
+          <input class="pfilter" id="pq" type="search" placeholder="Filtrar país" aria-label="Filtrar país" data-ip="pfilter" data-ia="pfilter">
+          <div class="prows" id="prows" role="list"></div>
+        </div>
+      </details>
+    </div>
+    <div class="mapbox">
+      <svg id="map" viewBox="0 0 880 880" tabindex="0" role="application" data-ia="mapAria" aria-label="Mapa azimutal centrado em Brasília. Mova o ponteiro ou use as setas para girar a antena; clique, toque ou Enter seleciona o país na mira.">
+        <defs>
+          <radialGradient id="oc" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></radialGradient>
+          <mask id="lm"><image href="img/mask.png" x="0" y="0" width="880" height="880"/></mask>
+          <radialGradient id="bg" cx="440" cy="440" r="430" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--ipe);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--ipe);stop-opacity:.05"/></radialGradient>
+        </defs>
+        <circle cx="440" cy="440" r="430" fill="url(#oc)" style="stroke:var(--seaS)"/>
+        <rect width="880" height="880" mask="url(#lm)" style="fill:var(--land)"/>
+        <g id="rings"></g>
+        <path id="beam" fill="url(#bg)"/>
+        <line id="tip" x1="440" y1="440" stroke-width="1.5" style="stroke:var(--ipe)"/>
+        <g id="pins"></g>
+        <circle id="selring" r="11" fill="none" stroke-width="2" visibility="hidden" style="stroke:var(--pinSel)"/>
+        <g id="lockg" style="pointer-events:none"></g>
+        <circle cx="440" cy="440" r="7" style="fill:var(--pinSel)"/><circle cx="440" cy="440" r="14" fill="none" stroke-opacity=".4" style="stroke:var(--pinSel)"/>
+      </svg>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- ===== PAREDE ===== -->
+<style>
+#parede{position:relative;background:var(--wall);color:var(--ink);padding:80px 0 90px;overflow:hidden}
+#parede::before{content:'';position:absolute;inset:0;background:radial-gradient(1200px 700px at 50% 35%,rgba(255,255,255,.55),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.012) 0 2px,transparent 2px 7px);pointer-events:none}
+.whead{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.whead h2{margin:8px 0 0;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.03em}
+.salon{position:relative;aspect-ratio:1384/1160;margin-top:50px}
+.fr{position:absolute}
+.frame{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.frame:hover,.frame:focus-visible{transform:translateY(-4px) scale(1.015);outline:none}
+.frame:focus-visible .wood{outline:2px solid var(--ipe);outline-offset:6px}
+.wood{padding:var(--w,12px);background:linear-gradient(135deg,#3a2a1c,#1c130c 45%,#4a3424 55%,#22170f);box-shadow:0 26px 34px -16px rgba(60,40,20,.45),0 4px 8px rgba(60,40,20,.25),inset 0 0 0 1px rgba(255,255,255,.06)}
+.mat{background:#F3EEE2;padding:var(--m,20px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 2px 6px rgba(0,0,0,.18)}
+.mat .im{box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.glow{position:absolute;left:50%;top:-30%;width:150%;height:150%;transform:translateX(-50%);background:radial-gradient(50% 55% at 50% 30%,rgba(255,236,200,.7),rgba(255,236,200,0) 70%);pointer-events:none}
+.lamp{position:absolute;left:50%;top:-26px;width:42%;height:10px;transform:translateX(-50%);border-radius:6px;background:linear-gradient(#d8b878,#8a6a36);box-shadow:0 10px 26px 6px rgba(255,220,150,.28)}
+.plaque{margin:14px auto 0;max-width:300px;width:88%;padding:8px 10px;background:linear-gradient(135deg,#d9bf86,#a98a4f 50%,#cfb27a);color:#2a1e0e;text-align:center;box-shadow:0 2px 4px rgba(60,40,20,.35),inset 0 0 0 1px rgba(255,255,255,.25)}
+.plaque b{display:block;font-size:13px;letter-spacing:.06em}.plaque span{display:block;font-size:11px;line-height:1.35;margin-top:2px}
+.wnav{display:none}
+@media (max-width:700px){.whead>div:last-child{width:100%;justify-content:space-between}.whead .mono{text-align:left!important}}
+@media (max-width:1100px){
+  .salon{aspect-ratio:auto;display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 8px 20px;margin-top:20px;scrollbar-width:none}
+  .salon::-webkit-scrollbar{display:none}
+  .fr{position:relative;left:auto!important;top:auto!important;width:min(78vw,460px)!important;flex:none;scroll-snap-align:center}
+  .wnav{display:flex;gap:8px;position:relative}
+  .wnav button{width:44px;height:44px;border:1px solid var(--soft);background:none;color:var(--ink);cursor:pointer}
+}
+</style>
+<section id="parede" aria-labelledby="pt">
+  <div class="wrap">
+    <div class="whead">
+      <div><h2 id="pt" data-i="honTitle">Quadro de honra</h2><p data-i="honSub" style="margin:10px 0 0;font-size:16px;color:var(--soft);max-width:520px">Os diplomas clássicos que todo radioamador conhece, ao lado dos que mais exigiram distância e persistência.</p></div>
+      <div style="display:flex;align-items:center;gap:18px">
+        <div class="mono" style="font-size:13px;color:var(--soft);text-align:right;line-height:1.6"><span id="tot"></span> <span data-i="inColl">diplomas no acervo</span><br><span data-i="tapFrame">Toque num quadro para ver a ficha</span></div>
+        <div class="wnav"><button id="wprev" aria-label="Quadro anterior" data-ia="prevF">←</button><button id="wnext" aria-label="Próximo quadro" data-ia="nextF">→</button></div>
+      </div>
+    </div>
+    <div class="salon" id="salon"></div>
+  </div>
+</section>
+
+<!-- ===== ACERVO ===== -->
+<style>
+#acervo{background:var(--paper);color:var(--pink);padding:80px 0 100px}
+.ahead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:2px solid var(--pink)}
+.ahead h2{margin:0;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.03em}
+.search{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--pink);height:44px;width:min(420px,100%)}
+.search input{border:0;outline:none;background:none;font-size:16px;width:100%}
+.alay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;margin-top:28px;align-items:start}
+.filters{position:sticky;top:76px}
+.fbtn{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 14px;border:0;font-size:14px;font-weight:700;cursor:pointer}
+.fh{font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.12em;color:var(--mute);margin:26px 0 6px}
+.fopt{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:4px 0;border:0;background:none;font-size:14px;text-align:left;cursor:pointer}
+.fopt:hover span:nth-child(2){text-decoration:underline}
+.fopt i{width:16px;height:16px;flex:none;border:1.5px solid var(--pink);box-shadow:inset 0 0 0 3px var(--paper)}
+.fopt[aria-pressed=true] i{background:var(--pink)}
+.fopt.r i{border-radius:50%}
+.fopt small{font-family:'Courier Prime',monospace;font-size:12px;color:#6B6F7A}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.seg{display:flex;border:1px solid var(--pink)}
+.seg button{min-height:38px;padding:0 13px;border:0;background:none;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pink);color:var(--paper)}
+.sortsel{display:none;height:40px;border:1px solid var(--pink);background:var(--paper);padding:0 10px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:32px;padding:0 10px;border:1px solid var(--pink);background:var(--pink);color:var(--paper);font-size:13px;cursor:pointer}
+.chips .clr{background:none;border:0;color:var(--pink);text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px;margin-top:26px}
+.card{display:flex;flex-direction:column;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover,.card:focus-visible{transform:translateY(-6px)}
+.card .th{position:relative;background:var(--line);padding:10px}
+
+.card .badge{position:absolute;top:0;right:0;padding:3px 8px;background:var(--ipe);color:var(--onA);font-size:12px;font-weight:700}
+.card .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px}
+.card .t b{font-size:17px;letter-spacing:-.01em}.card .t span{font-family:'Courier Prime',monospace;font-size:12px;color:#6B6F7A}
+.card .n{font-size:13px;line-height:1.35;color:var(--soft);margin-top:4px;min-height:35px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .m{font-family:'Courier Prime',monospace;font-size:11px;color:var(--mute);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.list{margin-top:22px}
+.lrow{display:grid;grid-template-columns:84px 110px minmax(0,1fr) 130px 150px 90px 60px;gap:14px;align-items:center;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:14px;cursor:pointer}
+.lrow:hover{background:var(--line)}
+.lrow .nm{color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lhead{font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.1em;color:var(--mute);cursor:default;border-bottom:1px solid var(--pink)}
+.lhead:hover{background:none}
+.more{display:flex;justify-content:center;margin-top:40px}
+.more button{min-height:48px;padding:0 26px;border:1px solid var(--pink);background:none;font-size:15px;font-weight:600;cursor:pointer}
+.ftoggle{display:none;min-height:44px;padding:0 16px;border:1px solid var(--pink);background:none;font-size:14px;font-weight:600;cursor:pointer}
+@media (max-width:1000px){
+  .alay{grid-template-columns:minmax(0,1fr);gap:18px}
+  .ftoggle{display:inline-flex;align-items:center}
+  .filters{position:static;display:none;border:1px solid var(--line);padding:14px;background:var(--night)}
+  .filters.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px}
+  .filters .fbtn{grid-column:1/-1}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lrow{grid-template-columns:72px 90px minmax(0,1fr) 120px 60px}.lrow .c4,.lrow .c6{display:none}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .card .t b{font-size:15px}.card .m{display:none}
+  .seg.sort{display:none}.sortsel{display:block}
+  .lrow{grid-template-columns:76px minmax(0,1fr);gap:4px 12px}
+  .lrow>*:nth-child(n+3){display:none}.lrow .im{grid-row:span 2}
+  .lrow .nm{white-space:normal;font-size:13px;display:block!important;grid-column:2}
+  .lhead{display:none}
+}
+</style>
+<section id="acervo">
+  <div class="wrap">
+    <div class="ahead">
+      <h2 data-i="acvTitle">Acervo</h2>
+      <label class="search"><span class="mono" aria-hidden="true" style="font-size:18px">⌕</span><input id="q" type="search" placeholder="Código, nome, país ou clube" aria-label="Buscar no acervo" data-ip="searchPh" data-ia="searchAria"></label>
+    </div>
+    <div class="alay">
+      <aside class="filters" id="filters" aria-label="Filtros" data-ia="filters"></aside>
+      <div>
+        <div class="tools">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <button class="ftoggle" id="ftog" aria-expanded="false" aria-controls="filters">Filtros</button>
+            <div style="font-size:15px"><b id="cnt" style="font-size:22px"></b> <span id="cntl"></span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <div class="seg sort" id="sorts" role="group" aria-label="Ordenar" data-ia="sortAria"></div>
+            <select class="sortsel" id="sortsel" aria-label="Ordenar" data-ia="sortAria"></select>
+            <div class="seg" id="views" role="group" aria-label="Visualização" data-ia="viewAria"></div>
+          </div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div id="results"></div>
+        <div class="more" id="more" hidden><button id="moreb"></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RODAPÉ ===== -->
+<style>
+.foot{padding:80px 0 36px;border-top:1px solid var(--line)}
+.foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.foot h2{margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em}
+.foot .b{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.foot .b a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--line2);font-weight:600;font-size:15px;text-decoration:none}
+.foot .b a:first-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.foot .big{font-size:clamp(96px,14vw,180px);line-height:.8;font-weight:700;letter-spacing:-.05em;color:var(--ink)}.foot .big i{font-style:normal;color:var(--ipe)}
+</style>
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <div><h2 data-i="worked">Trabalhou PU2BRU?</h2>
+      <div class="b"><a href="https://lotw.arrl.org/" target="_blank" rel="noopener" data-i="lotw">Confirmar no LoTW</a><a href="https://www.eqsl.cc/" target="_blank" rel="noopener">eQSL</a><a href="https://www.qrz.com/db/PU2BRU" target="_blank" rel="noopener">QRZ</a></div></div>
+    <div style="text-align:right"><div class="big">73<i>.</i></div><div class="mono" style="font-size:12px;color:var(--mute);margin-top:16px">PU2BRU · Bruno Oliveira · Brasília, DF · GH64</div></div>
+  </div>
+</footer>
+
+<!-- ===== FICHA ===== -->
+<style>
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(20,23,31,.55);display:flex;align-items:center;justify-content:center;padding:32px}
+.dlg[hidden]{display:none}
+.dbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:36px;align-items:start;width:min(1160px,100%);max-height:100%;overflow:auto;background:var(--paper);padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.dbox .hero{display:block;width:100%;aspect-ratio:440/311;background-repeat:no-repeat;background-color:var(--line);box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
+.dbox h3{margin:10px 0 0;font-size:52px;line-height:.95;letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.facts div{background:var(--paper);padding:10px 12px}.facts b{display:block;font-size:16px;font-weight:500;margin-top:3px}
+.lvs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lvs span{padding:6px 10px;font-size:13px;font-family:'Courier Prime',monospace;border:1px solid var(--line2);color:var(--soft)}
+.lvs .top{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.dbtn{display:flex;gap:10px;margin-top:26px}
+.dbtn button{min-width:46px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-size:14px}
+.dbtn button:hover{background:var(--ink);color:var(--paper)}
+.tl{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:340px;overflow:auto}
+.tl button{display:block;width:100%;padding:6px;border:1px solid var(--line);background:var(--paper);text-align:left;cursor:pointer;font-size:13px}
+.tl button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tl .tth{display:block;aspect-ratio:440/311;margin-bottom:6px;background-repeat:no-repeat}
+.tl b{display:block}.tl .mono{font-size:11px;color:var(--mute)}
+.rel{padding:6px 10px;font-size:13px;font-family:'Courier Prime',monospace;border:1px solid var(--line2);background:none;cursor:pointer}.rel:hover{background:var(--ink);color:var(--paper)}
+.chal{margin-top:16px;padding:12px 14px;border-left:3px solid var(--ipe);background:color-mix(in srgb,var(--ipe) 10%,transparent)}
+@media (max-width:900px){
+  .dlg{padding:0;align-items:stretch}
+  .dbox{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 16px 28px;align-content:start;width:100%;box-shadow:none}
+  .dbox h3{font-size:40px}
+  .dbox{padding-bottom:84px}
+  .dbtn{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--paper);padding:12px 16px;border-top:1px solid var(--line);z-index:2}
+}
+</style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="dbox" id="dbox"></div>
+</div>
+
+<!-- ===== MODO QRZ (iframe) ===== -->
+<style>
+body.embed .top{position:sticky}
+body.embed .brand .mono,body.embed .utc{display:none}
+body.embed .full{display:inline}
+body.embed .foot{display:none}
+body.embed section{display:none;padding-top:24px}
+body.embed section.on{display:block}
+body.embed #parede{padding-bottom:40px}
+body.embed .mapbox{max-width:560px}
+body.embed .salon{aspect-ratio:auto;display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 8px 20px;margin-top:10px;scrollbar-width:none}
+body.embed .fr{position:relative;left:auto!important;top:auto!important;width:min(78vw,420px)!important;flex:none;scroll-snap-align:center}
+body.embed .wnav{display:flex;gap:8px}
+body.embed .wnav button{width:44px;height:44px;border:1px solid var(--soft);background:none;color:var(--ink);cursor:pointer}
+</style>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const I = {
+pt: {nav_map:'Mapa', nav_hon:'Quadro de honra', nav_acv:'Acervo', sections:'Seções', full:'Site completo ↗', rotor:'ROTOR', byHdg:'PAÍSES POR RUMO', pfilter:'Filtrar país',
+ mapAria:'Mapa azimutal centrado em Brasília. Mova o ponteiro ou use as setas para girar a antena; clique, toque ou Enter seleciona o país na mira.',
+ noCountry:'sem país neste rumo', dirs:['N','NE','L','SE','S','SO','O','NO'], fromWhere:'DE ONDE VIERAM', countries:'países', pointHint:'Aponte a antena e clique num ponto, ou escolha na lista de rumos.', farthest:'MAIS DISTANTES',
+ award:'diploma', awards:'diplomas', clearSel:'Limpar seleção', open:'Abrir',
+ honTitle:'Quadro de honra', honSub:'Os diplomas clássicos que todo radioamador conhece, ao lado dos que mais exigiram distância e persistência.', inColl:'diplomas no acervo', tapFrame:'Toque num quadro para ver a ficha', prevF:'Quadro anterior', nextF:'Próximo quadro',
+ acvTitle:'Acervo', searchPh:'Código, nome, país ou clube', searchAria:'Buscar no acervo', filters:'Filtros', sortAria:'Ordenar', viewAria:'Visualização',
+ onlyHon:'★ Só o quadro de honra', chipHon:'★ Quadro de honra', fClub:'CLUBE', fMode:'MODO', fCont:'CONTINENTE', fWhere:'ONDE', wMap:'Com país no mapa', wNone:'Sem país (zonas, prefixos…)', cWithC:'Com país', cNoC:'Sem país',
+ s_club:'Clube', s_az:'A–Z', s_dist:'Distância', s_lv:'Níveis', s_dt:'Recentes', sortPre:'Ordenar: ', grid:'Grade', list:'Lista',
+ clearAll:'Limpar tudo', none:'Nenhum diploma com esses filtros.', clearF:'Limpar filtros', more:'Mostrar mais · {n} restantes', lvAbbr:'nív.', noDesc:'Descrição em levantamento',
+ hCode:'CÓDIGO', hName:'NOME', hDesc:'DESCRIÇÃO', hCountry:'PAÍS', hLevel:'NÍVEL', hLevels:'NÍVEIS',
+ worked:'Trabalhou PU2BRU?', lotw:'Confirmar no LoTW',
+ issued:'emitido em', no:'nº', timeline:'LINHA DO TEMPO', certs:'CERTIFICADOS', descPending:'Descrição oficial em levantamento.', honBadge:'★ QUADRO DE HONRA',
+ kCountry:'PAÍS', kCont:'CONTINENTE', kHdg:'RUMO DE BRASÍLIA', kDist:'DISTÂNCIA', kTop:'NÍVEL MAIS ALTO', kPeriod:'PERÍODO', others:'OUTROS DIPLOMAS DE',
+ site:(n, f) => `Site ${f ? 'da' : 'do'} ${n}`, close:'Fechar · Esc', prevA:'Diploma anterior', nextA:'Próximo diploma',
+ storyN:(n, r) => `Conquistado em ${n} etapas${r ? `, de ${r[0]} a ${r[1]}` : ''}.`, story1:d => `Conquistado em ${d}.`,
+ loadErr:'Não foi possível carregar os dados.', themeAria:'Tema', tb:'Tema carta azimutal', ta:'Tema Brasília modernista', tc:'Tema painel de rádio',
+ langBtn:'EN', langAria:'Switch to English', title:'PU2BRU — diplomas', modes:{}, conts:{}},
+en: {nav_map:'Map', nav_hon:'Hall of fame', nav_acv:'Collection', sections:'Sections', full:'Full site ↗', rotor:'ROTATOR', byHdg:'COUNTRIES BY HEADING', pfilter:'Filter country',
+ mapAria:'Azimuthal map centred on Brasília. Move the pointer or use the arrow keys to turn the antenna; click, tap or press Enter to select the country in the beam.',
+ noCountry:'no country on this heading', dirs:['N','NE','E','SE','S','SW','W','NW'], fromWhere:'WHERE THEY CAME FROM', countries:'countries', pointHint:'Aim the antenna and click a dot, or pick one from the heading list.', farthest:'FARTHEST',
+ award:'award', awards:'awards', clearSel:'Clear selection', open:'Open',
+ honTitle:'Hall of fame', honSub:'The classic awards every ham knows, next to the ones that took the most distance and persistence.', inColl:'awards in the collection', tapFrame:'Tap a frame to see its details', prevF:'Previous frame', nextF:'Next frame',
+ acvTitle:'Collection', searchPh:'Code, name, country or club', searchAria:'Search the collection', filters:'Filters', sortAria:'Sort', viewAria:'View',
+ onlyHon:'★ Hall of fame only', chipHon:'★ Hall of fame', fClub:'CLUB', fMode:'MODE', fCont:'CONTINENT', fWhere:'WHERE', wMap:'With a country on the map', wNone:'No country (zones, prefixes…)', cWithC:'With country', cNoC:'No country',
+ s_club:'Club', s_az:'A–Z', s_dist:'Distance', s_lv:'Levels', s_dt:'Recent', sortPre:'Sort: ', grid:'Grid', list:'List',
+ clearAll:'Clear all', none:'No awards match these filters.', clearF:'Clear filters', more:'Show more · {n} left', lvAbbr:'lvl', noDesc:'Description pending',
+ hCode:'CODE', hName:'NAME', hDesc:'DESCRIPTION', hCountry:'COUNTRY', hLevel:'LEVEL', hLevels:'LEVELS',
+ worked:'Worked PU2BRU?', lotw:'Confirm on LoTW',
+ issued:'issued', no:'no.', timeline:'TIMELINE', certs:'CERTIFICATES', descPending:'Official description pending.', honBadge:'★ HALL OF FAME',
+ kCountry:'COUNTRY', kCont:'CONTINENT', kHdg:'HEADING FROM BRASÍLIA', kDist:'DISTANCE', kTop:'HIGHEST LEVEL', kPeriod:'PERIOD', others:'OTHER AWARDS FROM',
+ site:n => `${n} website`, close:'Close · Esc', prevA:'Previous award', nextA:'Next award',
+ storyN:(n, r) => `Earned in ${n} steps${r ? `, from ${r[0]} to ${r[1]}` : ''}.`, story1:d => `Earned on ${d}.`,
+ loadErr:'Could not load the data.', themeAria:'Theme', tb:'Azimuthal chart theme', ta:'Modernist Brasília theme', tc:'Radio panel theme',
+ langBtn:'PT', langAria:'Mudar para português', title:'PU2BRU — awards',
+ modes:{Misto:'Mixed','Modos digitais':'Digital modes'}, conts:{'Europa':'Europe','Ásia':'Asia','África':'Africa','América do Norte e Central':'North and Central America','América do Sul':'South America','Oceania':'Oceania'}}
+};
+let LANG = 'pt', TEMA = 'b';
+try { const l = localStorage.getItem('pu2bru-lang'); if (l === 'en' || l === 'pt') LANG = l; const tm = localStorage.getItem('pu2bru-tema'); if (/^[abc]$/.test(tm || '')) TEMA = tm; } catch (e) {}
+if (/(^#|-)en\b/.test(location.hash)) LANG = 'en';
+const t = k => I[LANG][k] ?? I.pt[k] ?? k;
+const loc = () => LANG === 'en' ? 'en-US' : 'pt-BR';
+const num = n => Number(n).toLocaleString(loc());
+const fx = (it, f) => LANG === 'en' && it[f + 'e'] ? it[f + 'e'] : (f === 'ct' ? it.ct : it[f]);
+const pn = p => LANG === 'en' ? (p.ne || p.name) : p.name;
+const CTL = k => (LANG === 'en' && I.en.conts[k]) || k;
+const ML = m => (LANG === 'en' && I.en.modes[m]) || m;
+const LV = s => LANG === 'en' ? s.replace('Misto', 'Mixed') : s;
+
+const NAMES = {LABRE:'LABRE',EPC:'European PSK Club',ERC:'European ROS Club',FT8DMC:'FT8 Digital Mode Club',AGB:'AGB Digital (Belarus)',YB6DXC:'YB6 DX Club',FT4DMC:'FT4 Digital Mode Club',CDG:'CDG',NDG:'Natal Digital Group',WRL:'World Radio League'};
+const CO = ['LABRE','EPC','ERC','FT8DMC','AGB','YB6DXC','FT4DMC','CDG','NDG','WRL'];
+const MO = ['Misto','PSK','FT8','FT4','Modos digitais','Logbook'];
+const SO = ['club','az','dist','lv','dt'];
+const WALL = [['LABRE','WAB',424,300,430],['FT8DMC','WPX',36,70,300],['FT8DMC','OHCA',96,470,250],['FT8DMC','WAE',1004,70,300],['FT8DMC','WPA',1034,470,250],['FT8DMC','WAC',584,0,170],['EPC','DXDA',62,880,190],['EPC','CQPSK',326,880,190],['FT8DMC','WAS',590,880,190],['YB6DXC','WDMJA',854,880,190],['FT8DMC','WUSSA',1118,880,190]];
+const TH = (k, extra = '') => cell(D.items[k], D.items[k].ti, extra);
+const fmtD = s => !s ? '' : LANG === 'en' ? new Date(+s.slice(0,4), +s.slice(5,7) - 1, +s.slice(8,10)).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : `${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}`;
+const nlv = it => it.L.length;
+const cell = (it, j, extra = '') => { const c = j % it.sc, r = Math.floor(j / it.sc); return `background-image:url(img/l/${it.k}.jpg);background-size:${it.sc * 100}% ${it.sr * 100}%;background-position:${it.sc > 1 ? (c / (it.sc - 1) * 100).toFixed(3) : 0}% ${it.sr > 1 ? (r / (it.sr - 1) * 100).toFixed(3) : 0}%;${extra}`; };
+const CT = ['Europa','Ásia','África','América do Norte e Central','América do Sul','Oceania'];
+let D, S = {hdg: 38, country: '', pq: '', q: '', clubs: [], modes: [], conts: [], where: '', dif: false, sort: 'club', view: 'grid', limit: 24, sel: -1, ctx: []};
+try { const v = localStorage.getItem('pu2bru-view'); if (v === 'list' || v === 'grid') S.view = v; } catch (e) {}
+
+/* ---------- relógio ---------- */
+const tick = () => { const d = new Date(); $('#utc').textContent = String(d.getUTCHours()).padStart(2,'0') + ':' + String(d.getUTCMinutes()).padStart(2,'0') + ' UTC'; };
+tick(); setInterval(tick, 20000);
+
+/* ---------- mapa ---------- */
+const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+const lockFor = h => { let best = null, bd = 1e9; for (const p of D.pins) { const d = angDiff(p.az, h); if (d <= 9) { const sc = d * 60 + p.km / 400; if (sc < bd) { bd = sc; best = p; } } } return best; };
+const dir = h => t('dirs')[Math.round(h / 45) % 8];
+let raf;
+function tween(to) {
+  cancelAnimationFrame(raf);
+  const from = S.hdg, d = ((to - from + 540) % 360) - 180;
+  if (reduce.matches || !d) { S.hdg = to; drawAim(); return; }
+  const t0 = performance.now();
+  const st = t => { const k = Math.min(1, (t - t0) / 500), e = 1 - (1 - k) ** 3; S.hdg = Math.round((from + d * e + 360) % 360); drawAim(); if (k < 1) raf = requestAnimationFrame(st); };
+  raf = requestAnimationFrame(st);
+}
+function drawStatic() {
+  const ring = km => km / 20015 * 430;
+  $('#rings').innerHTML = [5000,10000,15000].map(k => `<circle cx="440" cy="440" r="${ring(k).toFixed(1)}" fill="none" stroke-dasharray="2 5" style="stroke:var(--ring)"/><text x="${(440 + ring(k) * .7071 + 4).toFixed(1)}" y="${(440 - ring(k) * .7071 - 4).toFixed(1)}" font-family="Courier Prime,monospace" font-size="11" style="fill:var(--mapT)">${num(k)} km</text>`).join('')
+    + [[0,440,24],[2,862,444],[4,440,870],[6,18,444]].map(([i,x,y]) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Courier Prime,monospace" font-size="13" font-weight="700" style="fill:var(--mapT)">${t('dirs')[i]}</text>`).join('');
+  $('#tot').textContent = D.items.length;
+}
+function drawAim() {
+  const h = S.hdg, t = (h - 90) * Math.PI / 180, R = 430, w = 9 * Math.PI / 180;
+  const pt = (a, r) => (440 + Math.cos(a) * r).toFixed(1) + ' ' + (440 + Math.sin(a) * r).toFixed(1);
+  $('#beam').setAttribute('d', `M440 440 L${pt(t - w, R)} A${R} ${R} 0 0 1 ${pt(t + w, R)} Z`);
+  $('#tip').setAttribute('x2', (440 + Math.cos(t) * R).toFixed(1)); $('#tip').setAttribute('y2', (440 + Math.sin(t) * R).toFixed(1));
+  const L = lockFor(h);
+  $('#pins').innerHTML = D.pins.map(p => { const on = L && p.name === L.name, inb = angDiff(p.az, h) <= 9; return `<circle cx="${p.x}" cy="${p.y}" r="${on ? 6 : inb ? 4.5 : 3.2}" style="fill:${on ? 'var(--pinSel)' : 'var(--ipe)'};stroke:var(--pinSel)" stroke-width=".8"/>`; }).join('');
+  if (L) { const nm = pn(L), lw = nm.length * 8.2 + 20, right = L.x < 640, lx = right ? L.x + 14 : L.x - 14 - lw;
+    $('#lockg').innerHTML = `<rect x="${lx.toFixed(0)}" y="${(L.y - 13).toFixed(0)}" width="${lw.toFixed(0)}" height="26" style="fill:var(--ink)"/><text x="${(lx + 10).toFixed(0)}" y="${(L.y + 5).toFixed(0)}" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700" style="fill:var(--night)">${esc(nm)}</text>`;
+  } else $('#lockg').innerHTML = '';
+  $('#deg').textContent = String(h).padStart(3, '0') + '°';
+  $('#dsub').textContent = dir(h) + ' · ' + (L ? num(L.km) + ' km' : '— km');
+  $('#aim').textContent = L ? pn(L) : t('noCountry');
+  $('#aim').style.color = L ? 'var(--ink)' : 'var(--mute)';
+}
+function selectCountry(name, turn) {
+  S.country = name;
+  const p = D.pins.find(x => x.name === name);
+  if (p && turn) tween(p.az);
+  drawPanel(); drawPlist();
+}
+function drawPlist() {
+  const n = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const q = n(S.pq.trim());
+  const L = D.pins.filter(p => !q || n(p.name).includes(q) || n(p.ne).includes(q)).sort((a, b) => a.az - b.az);
+  $('#pcount').textContent = L.length;
+  $('#prows').innerHTML = L.map(p => `<button class="prow" role="listitem" data-c="${esc(p.name)}" aria-pressed="${p.name === S.country}"><span class="mono">${String(p.az).padStart(3,'0')}°</span><span style="flex:1">${esc(pn(p))}</span><span class="mono">${p.aw.length}</span></button>`).join('');
+}
+function drawPanel() {
+  const p = D.pins.find(x => x.name === S.country), el = $('#panel');
+  const ring = $('#selring');
+  if (!p) {
+    ring.setAttribute('visibility', 'hidden');
+    const by = CT.map(k => { const ps = D.pins.filter(x => x.ct === k); return [k, ps.length, ps.reduce((s, x) => s + x.aw.length, 0)]; }), mx = Math.max(...by.map(b => b[2]));
+    const far = D.pins.slice().sort((a, b) => b.km - a.km).slice(0, 5);
+    el.innerHTML = `<div class="lab">${t('fromWhere')}</div><h3 style="font-size:28px">${D.pins.length} ${t('countries')}</h3><p style="font-size:14px;color:var(--soft);margin:6px 0 0">${t('pointHint')}</p>
+      <div style="margin-top:18px">${by.map(([k, n, a]) => `<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>${esc(CTL(k))}</span><span class="mono" style="color:var(--mute);white-space:nowrap">${n} ${t('countries')} · ${a}</span></div><div style="height:6px;background:var(--line);margin-top:4px"><div style="height:100%;width:${(a / mx * 100).toFixed(1)}%;background:var(--ink)"></div></div></div>`).join('')}</div>
+      <div class="lab" style="margin-top:22px">${t('farthest')}</div>${far.map(x => `<button class="prow" data-c="${esc(x.name)}"><span class="mono" style="width:84px;white-space:nowrap">${num(x.km)} km</span><span style="flex:1">${esc(pn(x))}</span></button>`).join('')}`;
+    return;
+  }
+  ring.setAttribute('cx', p.x); ring.setAttribute('cy', p.y); ring.setAttribute('visibility', 'visible');
+  el.innerHTML = `<div class="lab">${String(p.az).padStart(3,'0')}° · ${num(p.km)} KM</div><h3>${esc(pn(p))}</h3><div class="mono" style="font-size:12px;color:var(--soft);margin-top:8px">${p.aw.length} ${p.aw.length > 1 ? t('awards') : t('award')}</div>
+    <div class="pcards">${p.aw.map(k => { const it = D.items[k]; return `<button class="mini" data-k="${k}" data-ctx="c"><span class="im" style="${TH(k)}"></span><b>${esc(it.a.replace(/_/g,' '))}${it.x ? ' <span class="star">★</span>' : ''}</b><span class="mono">${esc(it.c)} · ${esc(it.top || '—')}</span></button>`; }).join('')}</div>
+    <button class="ghost" id="clr">${t('clearSel')}</button>`;
+}
+function aimFrom(e) {
+  const r = $('#map').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 880 - 440, y = (e.clientY - r.top) / r.height * 880 - 440;
+  if (Math.hypot(x, y) < 18 || Math.hypot(x, y) > 440) return false;
+  cancelAnimationFrame(raf); S.hdg = (Math.round(Math.atan2(x, -y) * 180 / Math.PI) + 360) % 360; drawAim(); return true;
+}
+
+/* ---------- parede ---------- */
+function drawWall() {
+  $('#salon').innerHTML = WALL.map(([c, a, x, y, w]) => {
+    const it = D.items.find(i => i.c === c && i.a === a); if (!it) return '';
+    const big = w >= 400, wood = big ? 16 : 11, mat = big ? 34 : 20, fw = w + 2 * (wood + mat);
+    return `<div class="fr" style="left:${(x / 1384 * 100).toFixed(3)}%;top:${(y / 1160 * 100).toFixed(3)}%;width:${(fw / 1384 * 100).toFixed(3)}%">
+      <div class="glow"></div>${big ? '<div class="lamp"></div>' : ''}
+      <button class="frame" data-k="${it.k}" data-ctx="w" aria-label="${t('open')} ${esc(a)}"><div class="wood" style="--w:${wood}px"><div class="mat" style="--m:${mat}px"><span class="im" role="img" aria-label="Diploma ${esc(a)}" style="${TH(it.k)}"></span></div></div></button>
+      <div class="plaque"><b>${esc(a)}${it.top ? ' · ' + esc(it.top) : ''}</b><span>${esc(fx(it, 'x') || it.nm || '')}</span></div></div>`;
+  }).join('');
+}
+const wallKeys = () => WALL.map(([c, a]) => D.items.find(i => i.c === c && i.a === a)).filter(Boolean).map(i => i.k);
+function wallStep(d) {
+  const s = $('#salon'), kids = [...s.children], mid = s.scrollLeft + s.clientWidth / 2;
+  let i = kids.findIndex(k => k.offsetLeft + k.offsetWidth / 2 >= mid - 5); if (i < 0) i = 0;
+  const n = kids[Math.max(0, Math.min(kids.length - 1, i + d))];
+  n && s.scrollTo({left: n.offsetLeft - (s.clientWidth - n.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth'});
+}
+
+/* ---------- acervo ---------- */
+function match(it, skip) {
+  const q = S.q.trim().toLowerCase();
+  return (skip === 'c' || !S.clubs.length || S.clubs.includes(it.c)) && (skip === 'm' || !S.modes.length || S.modes.includes(it.m)) && (skip === 'k' || !S.conts.length || S.conts.includes(it.ct)) && (skip === 'w' || !S.where || (S.where === 'map' ? !!it.p : !it.p)) && (skip === 'x' || !S.dif || it.x)
+    && (!q || [it.a, it.p, it.pe, it.nm, it.d, it.de, it.c, it.ct, it.cte, NAMES[it.c]].some(v => (v || '').toLowerCase().includes(q)));
+}
+function list() {
+  const by = {club: (a, b) => CO.indexOf(a.c) - CO.indexOf(b.c) || a.a.localeCompare(b.a), az: (a, b) => a.a.localeCompare(b.a), dist: (a, b) => (b.km || 0) - (a.km || 0), lv: (a, b) => nlv(b) - nlv(a), dt: (a, b) => (b.d2 || b.dt || '').localeCompare(a.d2 || a.dt || '')}[S.sort];
+  return D.items.filter(it => match(it)).sort(by);
+}
+const cnt = (skip, f) => D.items.filter(it => match(it, skip) && f(it)).length;
+function drawFilters() {
+  const opt = (on, l, n, attrs, cls = '') => `<button class="fopt ${cls}" aria-pressed="${on}" ${attrs}><i></i><span style="flex:1">${esc(l)}</span><small>${n}</small></button>`;
+  $('#filters').innerHTML = `<button class="fbtn" id="fdif" aria-pressed="${S.dif}" style="background:${S.dif ? 'var(--ipe)' : 'var(--pink)'};color:${S.dif ? 'var(--onA)' : 'var(--paper)'}"><span>${t('onlyHon')}</span><small class="mono">${cnt('x', it => !!it.x)}</small></button>
+    <div><div class="fh">${t('fClub')}</div>${CO.map(c => opt(S.clubs.includes(c), NAMES[c], cnt('c', it => it.c === c), `data-club="${c}"`)).join('')}</div>
+    <div><div class="fh">${t('fMode')}</div>${MO.map(m => opt(S.modes.includes(m), ML(m), cnt('m', it => it.m === m), `data-mode="${esc(m)}"`)).join('')}</div>
+    <div><div class="fh">${t('fCont')}</div>${CT.map(k => opt(S.conts.includes(k), CTL(k), cnt('k', it => it.ct === k), `data-cont="${esc(k)}"`)).join('')}</div>
+    <div><div class="fh">${t('fWhere')}</div>${[['map',t('wMap')],['none',t('wNone')]].map(([v, l]) => opt(S.where === v, l, cnt('w', it => v === 'map' ? !!it.p : !it.p), `data-where="${v}"`, 'r')).join('')}</div>`;
+  const nf = S.clubs.length + S.modes.length + S.conts.length + (S.where ? 1 : 0) + (S.dif ? 1 : 0);
+  $('#ftog').textContent = nf ? `${t('filters')} · ${nf}` : t('filters');
+}
+function drawTools(L) {
+  $('#cnt').textContent = num(L.length); $('#cntl').textContent = L.length === 1 ? t('award') : t('awards');
+  $('#sorts').innerHTML = SO.map(v => `<button data-sort="${v}" aria-pressed="${S.sort === v}">${t('s_' + v)}</button>`).join('');
+  $('#sortsel').innerHTML = SO.map(v => `<option value="${v}"${S.sort === v ? ' selected' : ''}>${t('sortPre')}${t('s_' + v)}</option>`).join('');
+  $('#views').innerHTML = [['grid',t('grid')],['list',t('list')]].map(([v, l]) => `<button data-view="${v}" aria-pressed="${S.view === v}">${l}</button>`).join('');
+  const chips = [].concat(S.dif ? [['dif','',t('chipHon')]] : [], S.clubs.map(c => ['club', c, NAMES[c]]), S.modes.map(m => ['mode', m, ML(m)]), S.conts.map(k => ['cont', k, CTL(k)]), S.where ? [['where', S.where, S.where === 'map' ? t('cWithC') : t('cNoC')]] : []);
+  $('#chips').innerHTML = chips.length ? chips.map(([t, v, l]) => `<button data-x="${t}" data-v="${esc(v)}">${esc(l)} ✕</button>`).join('') + `<button class="clr" data-clear="1">${t('clearAll')}</button>` : '';
+}
+function drawResults() {
+  const L = list(), V = L.slice(0, S.limit), meta = it => [NAMES[it.c], fx(it, 'p'), (it.d2 || it.dt) ? fmtD(it.d2 || it.dt) : ''].filter(Boolean).join(' · ');
+  drawTools(L);
+  if (!L.length) { $('#results').innerHTML = `<p style="margin-top:36px;font-size:16px">${t('none')} <button data-clear="1" style="border:0;background:none;text-decoration:underline;cursor:pointer;font-size:16px">${t('clearF')}</button></p>`; $('#more').hidden = true; return; }
+  if (S.view === 'grid') {
+    $('#results').innerHTML = `<div class="grid">${V.map(it => `<button class="card" data-k="${it.k}" data-ctx="a"><div class="th"><span class="im" style="${TH(it.k)}"></span>${it.x ? '<span class="badge">★</span>' : ''}</div><div class="t"><b>${esc(it.a.replace(/_/g,' '))}</b><span>${it.top ? t('lvAbbr') + ' ' + esc(it.top) : ''}</span></div><div class="n">${esc(it.nm || fx(it, 'd') || t('noDesc'))}</div><div class="m">${esc(meta(it))}</div></button>`).join('')}</div>`;
+  } else {
+    $('#results').innerHTML = `<div class="list" role="table" aria-label="Diplomas"><div class="lrow lhead" role="row"><span></span><span>${t('hCode')}</span><span>${t('hName')}</span><span class="c4">${t('fClub')}</span><span>${t('hCountry')}</span><span class="c6">${t('hLevel')}</span><span>${t('hLevels')}</span></div>${V.map(it => `<button class="lrow" role="row" data-k="${it.k}" data-ctx="a"><span class="im" style="${TH(it.k)}"></span><b>${esc(it.a.replace(/_/g,' '))}${it.x ? ' <span style="color:var(--ipeT)">★</span>' : ''}</b><span class="nm">${esc(it.nm || fx(it, 'd') || '—')}</span><span class="mono c4" style="font-size:12px">${esc(it.c)}</span><span>${esc(fx(it, 'p') || '—')}</span><span class="mono c6" style="font-size:12px">${esc(it.top || '—')}</span><span class="mono" style="font-size:12px">${nlv(it)}</span></button>`).join('')}</div>`;
+  }
+  const rest = L.length - S.limit;
+  $('#more').hidden = rest <= 0; $('#moreb').textContent = t('more').replace('{n}', num(rest));
+}
+function refresh() { drawFilters(); drawResults(); }
+
+/* ---------- ficha ---------- */
+let lastFocus;
+function openSel(k, ctx, lvIdx) {
+  if (S.sel < 0) lastFocus = document.activeElement;
+  S.sel = k; S.ctx = ctx;
+  const it = D.items[k], n = it.L.length;
+  const ti = lvIdx ?? it.ti;
+  const same = it.p ? D.items.filter(o => o.p === it.p && o.k !== k) : [];
+  const span = it.d1 && it.d2 && it.d1 !== it.d2 ? `${fmtD(it.d1)} → ${fmtD(it.d2)}` : (it.d1 ? fmtD(it.d1) : '—');
+  const story = n > 1 ? t('storyN')(n, it.d1 && it.d2 && it.d1 !== it.d2 ? [fmtD(it.d1), fmtD(it.d2)] : null) : (it.d1 ? t('story1')(fmtD(it.d1)) : '');
+  const L = it.L[ti];
+  $('#dbox').innerHTML = `<div>
+      <div class="hero" role="img" aria-label="${esc(it.a)}, ${esc(LV(L[0]))}" style="${cell(it, ti)}"></div>
+      <div class="mono" style="font-size:12px;color:var(--mute);margin-top:8px">${esc(LV(L[0]))}${L[1] ? ' · ' + t('issued') + ' ' + fmtD(L[1]) : ''}${L[2] ? ' · ' + t('no') + ' ' + esc(L[2]) : ''}</div>
+      ${n > 1 ? `<div class="lab" style="margin-top:22px">${t('timeline')} · ${n} ${t('certs')}</div>
+      <ol class="tl">${it.L.map((v, j) => `<li><button data-lv="${j}" aria-pressed="${j === ti}"><span class="tth" style="${cell(it, j)}"></span><b>${esc(LV(v[0]))}</b><span class="mono">${v[1] ? fmtD(v[1]) : '—'}${v[2] ? ' · ' + t('no') + ' ' + esc(v[2]) : ''}</span></button></li>`).join('')}</ol>` : ''}
+    </div>
+    <div><div class="lab" style="color:var(--ipeT)">${esc(NAMES[it.c].toUpperCase())} · ${esc(ML(it.m).toUpperCase())}${it.ct ? ' · ' + esc(fx(it, 'ct').toUpperCase()) : ''}</div>
+      <h3 id="dt">${esc(it.a.replace(/_/g, ' '))}</h3>
+      ${it.nm ? `<div style="font-size:20px;margin-top:8px">${esc(it.nm)}</div>` : ''}
+      <div style="font-size:15px;line-height:1.5;margin-top:10px;color:var(--soft)">${esc(fx(it, 'd') || t('descPending'))} ${esc(story)}</div>
+      ${it.x ? `<div class="chal"><div class="lab" style="color:var(--ipeT)">${t('honBadge')}</div><div style="font-size:14px;margin-top:4px">${esc(fx(it, 'x'))}</div></div>` : ''}
+      <div class="facts">${[[t('kCountry'), fx(it, 'p') || '—'], [t('kCont'), fx(it, 'ct') || '—'], [t('kHdg'), it.km ? String(it.az).padStart(3, '0') + '° ' + dir(it.az) : '—'], [t('kDist'), it.km ? num(it.km) + ' km' : '—'], [t('kTop'), it.top || '—'], [t('certs'), n], [t('kPeriod'), span], [t('fMode'), ML(it.m)]].map(([a, b]) => `<div><span class="lab" style="font-size:10px">${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+      ${same.length ? `<div class="lab" style="margin-top:20px">${t('others')} ${esc(fx(it, 'p').toUpperCase())}</div><div class="lvs">${same.map(o => `<button class="rel" data-rel="${o.k}">${esc(o.a.replace(/_/g, ' '))} · ${esc(o.c)}</button>`).join('')}</div>` : ''}
+      ${it.site ? `<p style="margin:18px 0 0;font-size:14px"><a href="${esc(it.site)}" target="_blank" rel="noopener">${t('site')(NAMES[it.c], it.c === 'LABRE')} ↗</a></p>` : ''}
+      <div class="dbtn"><button data-step="-1" aria-label="${t('prevA')}">←</button><button data-step="1" aria-label="${t('nextA')}">→</button><button id="dclose">${t('close')}</button></div>
+    </div>`;
+  $('#dlg').hidden = false; document.body.style.overflow = 'hidden';
+  if (lvIdx == null) { $('#dbox').scrollTop = 0; $('#dclose').focus(); }
+}
+function closeSel() { $('#dlg').hidden = true; document.body.style.overflow = ''; S.sel = -1; lastFocus && lastFocus.focus && lastFocus.focus(); }
+function step(d) { const i = S.ctx.indexOf(S.sel); if (i < 0) return; openSel(S.ctx[(i + d + S.ctx.length) % S.ctx.length], S.ctx); }
+
+/* ---------- eventos ---------- */
+function bind() {
+  const map = $('#map');
+  map.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aimFrom(e); });
+  map.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') aimFrom(e); });
+  map.addEventListener('click', e => { aimFrom(e); const L = lockFor(S.hdg); if (L) selectCountry(L.name, false); });
+  map.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { const p = D.pins.find(x => x.name === S.country); if (p) tween(p.az); } });
+  map.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); S.hdg = (S.hdg + 3) % 360; drawAim(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); S.hdg = (S.hdg + 357) % 360; drawAim(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const L = lockFor(S.hdg); if (L) selectCountry(L.name, false); }
+  });
+  $('#pq').addEventListener('input', e => { S.pq = e.target.value; drawPlist(); });
+  $('#prows').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) selectCountry(b.dataset.c, true); });
+  $('#panel').addEventListener('click', e => { const pc = e.target.closest('[data-c]'); if (pc) { selectCountry(pc.dataset.c, true); return; } if (e.target.closest('#clr')) { S.country = ''; drawPanel(); drawPlist(); return; } const b = e.target.closest('[data-k]'); if (b) openSel(+b.dataset.k, D.pins.find(x => x.name === S.country).aw.slice()); });
+  $('#salon').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) openSel(+b.dataset.k, wallKeys()); });
+  $('#wprev').addEventListener('click', () => wallStep(-1)); $('#wnext').addEventListener('click', () => wallStep(1));
+  $('#salon').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); wallStep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); wallStep(-1); } });
+  let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.limit = 24; refresh(); }, 120); });
+  const tog = (arr, v) => { const i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); };
+  $('#filters').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'fdif') S.dif = !S.dif; else if (b.dataset.club) tog(S.clubs, b.dataset.club); else if (b.dataset.mode) tog(S.modes, b.dataset.mode); else if (b.dataset.cont) tog(S.conts, b.dataset.cont); else if (b.dataset.where) S.where = S.where === b.dataset.where ? '' : b.dataset.where; else return;
+    S.limit = 24; refresh();
+  });
+  $('#ftog').addEventListener('click', () => { const o = $('#filters').classList.toggle('open'); $('#ftog').setAttribute('aria-expanded', o); });
+  document.querySelector('.tools').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.sort) { S.sort = b.dataset.sort; drawResults(); }
+    if (b.dataset.view) { S.view = b.dataset.view; try { localStorage.setItem('pu2bru-view', S.view); } catch (er) {} drawResults(); }
+  });
+  $('#sortsel').addEventListener('change', e => { S.sort = e.target.value; drawResults(); });
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.clear) { S.clubs = []; S.modes = []; S.conts = []; S.where = ''; S.dif = false; }
+    else if (b.dataset.x === 'dif') S.dif = false; else if (b.dataset.x === 'club') tog(S.clubs, b.dataset.v); else if (b.dataset.x === 'mode') tog(S.modes, b.dataset.v); else if (b.dataset.x === 'cont') tog(S.conts, b.dataset.v); else if (b.dataset.x === 'where') S.where = '';
+    S.limit = 24; refresh();
+  });
+  $('#results').addEventListener('click', e => {
+    if (e.target.closest('[data-clear]')) { S.clubs = []; S.modes = []; S.conts = []; S.where = ''; S.dif = false; S.q = ''; $('#q').value = ''; refresh(); return; }
+    const b = e.target.closest('[data-k]'); if (b) openSel(+b.dataset.k, list().map(x => x.k));
+  });
+  $('#moreb').addEventListener('click', () => { S.limit += 24; drawResults(); });
+  $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') closeSel(); if (e.target.closest('#dclose')) closeSel(); const s = e.target.closest('[data-step]'); if (s) step(+s.dataset.step); const lv = e.target.closest('[data-lv]'); if (lv) openSel(S.sel, S.ctx, +lv.dataset.lv); const rl = e.target.closest('[data-rel]'); if (rl) { const p = D.items[S.sel].p; openSel(+rl.dataset.rel, D.items.filter(o => o.p === p).map(o => o.k)); } });
+  addEventListener('keydown', e => { if (S.sel < 0) return; if (e.key === 'Escape') closeSel(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
+  addEventListener('claude:export', e => e.detail.setRows('#results', list().map(it => ({[t('hCode')]: it.a, [t('hName')]: it.nm || '', [t('hDesc')]: fx(it, 'd') || '', [t('fClub')]: NAMES[it.c], [t('fMode')]: ML(it.m), [t('hCountry')]: fx(it, 'p') || '', [t('kTop')]: it.top || '', [t('kPeriod')]: it.d2 ? fmtD(it.d2) : '', [t('honBadge')]: fx(it, 'x') || ''}))));
+}
+
+
+/* ---------- idioma e tema ---------- */
+function applyStatic() {
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'pt-BR';
+  document.title = t('title');
+  document.querySelectorAll('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
+  document.querySelectorAll('[data-ip]').forEach(e => e.placeholder = t(e.dataset.ip));
+  document.querySelectorAll('[data-ia]').forEach(e => e.setAttribute('aria-label', t(e.dataset.ia)));
+  const lb = $('#lang'); lb.textContent = t('langBtn'); lb.setAttribute('aria-label', t('langAria')); lb.title = t('langAria');
+  document.querySelectorAll('#temas button').forEach(b => { b.setAttribute('aria-label', t('t' + b.dataset.t)); b.title = t('t' + b.dataset.t); b.setAttribute('aria-pressed', b.dataset.t === TEMA); });
+}
+function setTema(x) { TEMA = x; document.documentElement.dataset.tema = x; try { localStorage.setItem('pu2bru-tema', x); } catch (e) {} applyStatic(); }
+function setLang(l) {
+  LANG = l; try { localStorage.setItem('pu2bru-lang', l); } catch (e) {}
+  applyStatic();
+  if (!D) return;
+  drawStatic(); drawAim(); drawPlist(); drawPanel(); drawWall(); refresh();
+  if (S.sel >= 0) { const k = S.sel; S.sel = -2; openSel(k, S.ctx); S.sel = k; }
+}
+document.documentElement.dataset.tema = TEMA;
+applyStatic();
+$('#temas').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setTema(b.dataset.t); });
+$('#lang').addEventListener('click', () => setLang(LANG === 'en' ? 'pt' : 'en'));
+
+/* ---------- modo QRZ: abas em vez de rolagem ---------- */
+const embed = location.hash.startsWith('#qrz') || /[?&]embed/.test(location.search) || window.top !== window.self && /qrz\.com/.test(document.referrer);
+function showTab(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  document.querySelectorAll('#nav [data-s]').forEach(a => a.setAttribute('aria-selected', a.dataset.s === id));
+  scrollTo(0, 0);
+}
+if (embed) {
+  document.body.classList.add('embed');
+  $('#nav').setAttribute('role', 'tablist');
+  document.querySelectorAll('#nav [data-s]').forEach(a => { a.setAttribute('role', 'tab'); a.addEventListener('click', e => { e.preventDefault(); showTab(a.dataset.s); }); });
+  showTab('mapa');
+} else {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) document.querySelectorAll('#nav [data-s]').forEach(a => a.setAttribute('aria-current', a.dataset.s === en.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+}
+if (matchMedia('(max-width:700px)').matches) $('#plist').open = false;
+
+/* ---------- início ---------- */
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d;
+  drawStatic(); drawAim(); drawPlist(); drawPanel(); drawWall(); refresh(); bind();
+}).catch(() => { $('#panel').textContent = t('loadErr'); });
+}
+</script>
+</body>
+</html>
