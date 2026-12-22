@@ -426,12 +426,13 @@ def build(L):
         write(L, f'award/{k}.html', page(L, f'award/{k}.html', '', f'{it.get("nm") or it["a"]} — PU2BRU', body, 1))
 
 
-import hashlib
-TIPCSS = ''.join(f'.az:has(.k{i}:hover) .t{i},.az:has(.k{i}:focus) .t{i},.az:has(.k{i}.on) .t{i}{{opacity:1}}' for i in range(len(PINS)))
-CSSV = hashlib.md5((CSS + TIPCSS).encode()).hexdigest()[:8]
-if os.path.isdir(OUT): shutil.rmtree(OUT)
-os.makedirs(OUT)
-open(os.path.join(OUT, 'q.css'), 'w').write(CSS + TIPCSS)
-open(os.path.join(OUT, 'index.html'), 'w').write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=en/index.html"><a href="en/index.html">PU2BRU</a>')
-for L in ('en', 'pt'): build(L)
-print(sum(len(f) for _, _, f in os.walk(OUT)), 'arquivos')
+if __name__ == '__main__':
+    import hashlib
+    TIPCSS = ''.join(f'.az:has(.k{i}:hover) .t{i},.az:has(.k{i}:focus) .t{i},.az:has(.k{i}.on) .t{i}{{opacity:1}}' for i in range(len(PINS)))
+    CSSV = hashlib.md5((CSS + TIPCSS).encode()).hexdigest()[:8]
+    if os.path.isdir(OUT): shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    open(os.path.join(OUT, 'q.css'), 'w').write(CSS + TIPCSS)
+    open(os.path.join(OUT, 'index.html'), 'w').write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=en/index.html"><a href="en/index.html">PU2BRU</a>')
+    for L in ('en', 'pt'): build(L)
+    print(sum(len(f) for _, _, f in os.walk(OUT)), 'arquivos')
