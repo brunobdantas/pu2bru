@@ -26,22 +26,22 @@ T = {
             title='PU2BRU — diplomas', rot='RUMO', byHdg='PAÍSES POR RUMO', from_='DE ONDE VIERAM', countries='países',
             farthest='MAIS DISTANTES', award='diploma', awards='diplomas', hint='Clique num ponto do mapa ou num país da lista.',
             hallSub='Os clássicos que todo radioamador conhece, ao lado dos que exigiram mais distância e persistência.',
-            all='Todos', clubs='CLUBE', conts='CONTINENTE', noC='Sem país', page='Página', prev='‹ Anterior', next='Próxima ›',
+            all='Todos', clubs='CLUBE', conts='CONTINENTE', noC='Mundial', page='Página', prev='‹ Anterior', next='Próxima ›',
             shown='diplomas', kCountry='País', kCont='Continente', kHdg='Rumo', kDist='Distância', kTop='Nível mais alto',
             certs='Certificados', kPeriod='Período', kMode='Modo', levels='NÍVEIS', site='Site do clube ↗',
             story='Conquistado em {n} etapas, de {a} a {b}.', story1='Conquistado em {a}.', sameC='MAIS DESTE PAÍS',
             back='‹ Voltar ao mapa', why='POR QUE ESTÁ NO QUADRO', prevA='‹ Anterior', nextA='Próximo ›', tapLv='Toque num nível para ampliar.',
-            dirs=['N', 'NE', 'L', 'SE', 'S', 'SO', 'O', 'NO'], loc='pt'),
+            dirs=['N', 'NE', 'L', 'SE', 'S', 'SO', 'O', 'NO'], loc='pt', world='Mundial', byCont='PAÍSES POR CONTINENTE', bandT='Diplomas conquistados a partir de Brasília', nAw='diplomas', nCt='países', nCo='continentes', nFar='o mais distante', seeHall='Ver o quadro de honra →', zoomEu='Ampliar a Europa', euT='Europa ampliada', sort='ORDEM', byClub='Por clube', az='A–Z', recent='Mais recentes'),
  'en': dict(map='Map', hall='Hall of fame', coll='Collection', full='Full site ↗', other='PT', otherL='pt',
             title='PU2BRU — awards', rot='HEADING', byHdg='COUNTRIES BY HEADING', from_='WHERE THEY CAME FROM', countries='countries',
             farthest='FARTHEST', award='award', awards='awards', hint='Click a dot on the map or a country in the list.',
             hallSub='The classic awards every ham knows, next to the ones that took the most distance and persistence.',
-            all='All', clubs='CLUB', conts='CONTINENT', noC='No country', page='Page', prev='‹ Previous', next='Next ›',
+            all='All', clubs='CLUB', conts='CONTINENT', noC='Worldwide', page='Page', prev='‹ Previous', next='Next ›',
             shown='awards', kCountry='Country', kCont='Continent', kHdg='Heading', kDist='Distance', kTop='Highest level',
             certs='Certificates', kPeriod='Period', kMode='Mode', levels='LEVELS', site='Club website ↗',
             story='Earned in {n} steps, from {a} to {b}.', story1='Earned on {a}.', sameC='MORE FROM THIS COUNTRY',
             back='‹ Back to the map', why='WHY IT IS IN THE HALL OF FAME', prevA='‹ Previous', nextA='Next ›', tapLv='Tap a level to enlarge it.',
-            dirs=['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], loc='en'),
+            dirs=['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], loc='en', world='Worldwide', byCont='COUNTRIES BY CONTINENT', bandT='Awards earned from Brasília', nAw='awards', nCt='countries', nCo='continents', nFar='farthest', seeHall='See the hall of fame →', zoomEu='Zoom into Europe', euT='Europe, up close', sort='SORT', byClub='By club', az='A–Z', recent='Most recent'),
 }
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -98,7 +98,7 @@ for c, a in WALL:
 CSS = r"""
 :root{--night:#FBFAF7;--line:#DCE3E6;--line2:#C3CFD5;--mute:#55646E;--soft:#3B4A54;--ink:#1E2A32;--ipe:#C8312B;--ipeT:#A72720;--paper:#FFFFFF;--wall:#ECE6DA;--sea1:#E6F0F5;--sea2:#C7DDE8;--seaS:#8FB3C6;--land:#A8936A;--ring:#8FB3C6}
 *{box-sizing:border-box}html,body{margin:0;background:var(--night);color:var(--ink);font:15px/1.5 'Space Grotesk',system-ui,sans-serif}
-a{color:inherit}.mono,.lab{font-family:'Courier Prime','Courier New',monospace}.lab{font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+a{color:inherit}.mono,.lab{font-family:'Courier Prime','Courier New',monospace}.lab{font-size:12.5px;letter-spacing:.1em;color:#3F4D57;text-transform:uppercase}
 header{display:flex;align-items:center;gap:20px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--night);position:sticky;top:0;z-index:5}
 .brand{font-weight:700;font-size:19px;letter-spacing:.02em;text-decoration:none}.brand small{font:400 11px 'Courier Prime',monospace;color:var(--mute);margin-left:8px;letter-spacing:.08em}
 nav{display:flex;gap:4px;flex:1;justify-content:center}nav a{text-decoration:none;padding:8px 12px;color:var(--soft);border-bottom:2px solid transparent}
@@ -110,13 +110,21 @@ h1{font-size:44px;line-height:1.05;margin:6px 0 10px;letter-spacing:-.02em}h2{fo
 .sub{color:var(--soft);max-width:640px;margin:0 0 22px}
 /* mapa */
 .mapgrid{display:grid;grid-template-columns:210px minmax(0,1fr) 230px;gap:22px;align-items:start}
-.plist{max-height:640px;overflow:auto;border-top:1px solid var(--line)}
+.plist details{border-top:1px solid var(--line)}.plist details:last-child{border-bottom:1px solid var(--line)}
+.plist summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:10px 6px;font-weight:500}.plist summary::-webkit-details-marker{display:none}
+.plist summary::before{content:'+';font-family:'Courier Prime',monospace;margin-right:8px;color:var(--ipe)}.plist details[open] summary::before{content:'–'}
+.plist summary span{font-family:'Courier Prime',monospace;color:var(--mute);margin-left:auto}.plist summary:hover{color:var(--ipeT)}
+.band{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;background:var(--wall);margin:-24px -24px 22px;padding:18px 24px}
+.band h2{font-size:15px;font-weight:500;margin:0 0 8px;color:var(--soft)}.nums{display:flex;gap:26px;flex-wrap:wrap}.nums div b{display:block;font-size:28px;font-weight:700;line-height:1}.nums div span{font-size:13px;color:var(--soft)}
+.peek{display:flex;gap:10px;justify-content:flex-end}.peek a{display:block;width:118px;background:#2B2019;padding:5px;box-shadow:0 6px 14px rgba(40,25,10,.25);transition:transform .15s}.peek a:hover{transform:translateY(-3px)}.peek .mat{background:#F4EFE4;padding:4px}
+.seeh{font-weight:700;text-decoration:none;color:var(--ipeT);white-space:nowrap}.seeh:hover{text-decoration:underline}
+.zoom{display:inline-block;margin:10px auto 0;font-size:13px}.mapbox{text-align:center}
 .prow{display:flex;gap:12px;padding:9px 6px;border-bottom:1px solid var(--line);text-decoration:none}.prow:hover{background:var(--paper);color:var(--ipeT)}
 .prow .mono{color:var(--mute);font-size:13px;width:38px}.prow b{font-weight:400;flex:1}.prow.on{background:var(--paper);color:var(--ipeT);font-weight:700}
 svg.az{width:100%;height:auto;display:block}
-svg.az a circle.p{fill:var(--ipe);stroke:#fff;stroke-width:1.2;transition:r .15s}
-svg.az a:hover circle.p,svg.az a:focus circle.p{r:10;fill:var(--ink)}
-svg.az a.on circle.p{fill:var(--ink);r:9}
+svg.az a circle.p{fill:var(--ipe);stroke:#fff;stroke-width:1.2}svg.az .hit{fill:transparent}svg.az .tip{opacity:0;pointer-events:none;transition:opacity .1s}svg.az .tip text{font-family:'Space Grotesk',sans-serif;font-weight:700;fill:#1E2A32;paint-order:stroke;stroke:#fff;stroke-linejoin:round}
+svg.az a:hover circle.p,svg.az a:focus circle.p{fill:var(--ink);stroke-width:2.5}
+svg.az a.on circle.p{fill:var(--ink)}
 .bar{margin:0 0 14px}.bar div{display:flex;justify-content:space-between;font-size:14px}.bar i{display:block;height:5px;background:var(--line);margin-top:5px}.bar i b{display:block;height:100%;background:var(--ink)}
 .far a{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}.far a:hover{color:var(--ipeT)}.far .mono{color:var(--mute);font-size:13px;width:80px}
 .big{font-size:36px;font-weight:500;letter-spacing:-.01em}
@@ -138,6 +146,7 @@ svg.az a.on circle.p{fill:var(--ink);r:9}
 .wall{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 22px;max-width:1300px;margin:0 auto}
 .frame{text-decoration:none;display:block}.frame .fr{background:#2B2019;padding:12px;box-shadow:0 14px 28px rgba(40,25,10,.28)}.frame .mat{background:#F4EFE4;padding:12px}
 .frame:hover .fr{box-shadow:0 18px 36px rgba(40,25,10,.38)}.frame:hover{transform:translateY(-3px)}.frame{transition:transform .2s}
+.lvs a.sel{outline:3px solid var(--ipe);outline-offset:-1px}
 .frame .plq{margin:12px auto 0;background:linear-gradient(#D8BD7E,#B99A55);padding:6px 10px;text-align:center;max-width:90%;font-size:12px;color:#3A2C12}
 .frame .plq b{display:block;letter-spacing:.08em;font-size:12px}
 .w-hero{grid-column:3/5;grid-row:1/3;align-self:center}.w-a{grid-column:1/3;grid-row:1}.w-b{grid-column:5/7;grid-row:1}.w-c{grid-column:1/3;grid-row:2}.w-d{grid-column:5/7;grid-row:2}
@@ -151,15 +160,17 @@ svg.az a.on circle.p{fill:var(--ink);r:9}
 .lvs a{text-decoration:none;border:1px solid var(--line);background:var(--paper);display:block}.lvs a:hover{border-color:var(--ink)}
 .lvs a .t{font-size:11px;padding:4px 6px;line-height:1.3}.lvs a .t b{display:block;font-size:12px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
-.facts div{background:var(--paper);padding:10px 12px}.facts b{display:block;font-weight:500;margin-top:2px}
+.facts div{background:var(--paper);padding:10px 12px}.facts div:last-child:nth-child(odd){grid-column:1/-1}.facts .lab{font-size:11.5px}.facts b{display:block;font-weight:500;margin-top:2px}
 .why{background:#FBF4E6;border-left:3px solid var(--ipe);padding:12px 14px;margin:16px 0}
 .navab{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
 .crumb{font-size:13px;color:var(--mute);text-decoration:none}.crumb:hover{color:var(--ink)}
-.cty{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:30px;align-items:start}
+.cty{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:30px;align-items:start}.cty.eu{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:26px}
-@media (max-width:820px){.mapgrid{grid-template-columns:1fr 1fr}.mapbox{grid-column:1/-1;order:-1}.plist{max-height:420px}}
-@media (max-width:900px){.award,.cty{grid-template-columns:1fr}.wall{grid-template-columns:repeat(2,1fr)}.w-hero,.w-a,.w-b,.w-c,.w-d,.w-s{grid-column:auto;grid-row:auto}.w-hero{grid-column:1/-1}h1{font-size:34px}}
-@media (max-width:640px){header{flex-wrap:wrap;padding:10px 14px;gap:8px}nav{order:3;width:100%;justify-content:flex-start}main{padding:16px}.mapgrid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr);gap:10px}.filters .lab{width:100%}.wallbg{margin:0 -16px}}
+@media (max-width:820px){.mapgrid{grid-template-columns:1fr 1fr}.mapbox{grid-column:1/-1;order:-1;max-width:560px;margin:0 auto;width:100%}}
+@media (max-width:700px){.award{grid-template-columns:1fr}}
+@media (max-width:900px){.cty,.cty.eu{grid-template-columns:1fr}.wall{grid-template-columns:repeat(2,1fr)}.w-hero,.w-a,.w-b,.w-c,.w-d,.w-s{grid-column:auto;grid-row:auto}.w-hero{grid-column:1/-1}h1{font-size:34px}}
+@media (max-width:640px){.band{grid-template-columns:1fr}.peek{justify-content:flex-start}.seeh{justify-self:start!important}}
+@media (max-width:640px){.peek a{width:96px}header{flex-wrap:wrap;padding:10px 14px;gap:8px}nav{order:3;width:100%;justify-content:flex-start}main{padding:16px}.mapgrid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr);gap:10px}.filters .lab{width:100%}.wallbg{margin:0 -16px}}
 """
 
 
@@ -192,34 +203,40 @@ def write(L, rel, html_):
     open(p, 'w').write(html_)
 
 
-def mapsvg(root, sel=None, links=True, small=False):
-    out = ['<svg class="az" viewBox="0 0 880 880" role="img"><defs>'
-           '<radialGradient id="oc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E6F0F5"/><stop offset="1" stop-color="#C7DDE8"/></radialGradient>'
+def mapsvg(root, sel=None, vb=None, only=None):
+    x0, y0, w, h = vb or (0, 0, 880, 880)
+    sc = w / 880
+    out = [f'<svg class="az" viewBox="{x0:.1f} {y0:.1f} {w:.1f} {h:.1f}" role="img"><defs>'
+           '<radialGradient id="oc" cx="440" cy="440" r="430" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E6F0F5"/><stop offset="1" stop-color="#C7DDE8"/></radialGradient>'
            f'<mask id="lm"><image href="{root}../../img/mask.png" x="0" y="0" width="880" height="880"/></mask>'
            '<radialGradient id="bg" cx="440" cy="440" r="430" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C8312B" stop-opacity=".45"/><stop offset="1" stop-color="#C8312B" stop-opacity=".05"/></radialGradient></defs>'
-           '<circle cx="440" cy="440" r="430" fill="url(#oc)" stroke="#8FB3C6"/><rect width="880" height="880" mask="url(#lm)" fill="#A8936A"/>']
+           f'<circle cx="440" cy="440" r="430" fill="url(#oc)" stroke="#8FB3C6" stroke-width="{sc:.2f}"/><rect width="880" height="880" mask="url(#lm)" fill="#A8936A" opacity="{.35 if vb else 1}"/>']
     for k in (5000, 10000, 15000):
         r = k / 20015 * 430
-        out.append(f'<circle cx="440" cy="440" r="{r:.1f}" fill="none" stroke="#8FB3C6" stroke-dasharray="2 5"/>')
-        if not small:
-            out.append(f'<text x="{440 + r*.7071 + 4:.1f}" y="{440 - r*.7071 - 4:.1f}" font-family="Courier Prime,monospace" font-size="11" fill="#3B4A54">{k//1000}.000 km</text>')
+        out.append(f'<circle cx="440" cy="440" r="{r:.1f}" fill="none" stroke="#8FB3C6" stroke-width="{sc:.2f}" stroke-dasharray="{2*sc:.2f} {5*sc:.2f}"/>')
+        if not vb:  # rótulos no quadrante sudoeste (Pacífico), longe dos pontos
+            out.append(f'<text x="{440 - r*.7071 - 4:.1f}" y="{440 + r*.7071 + 13:.1f}" text-anchor="end" font-family="Courier Prime,monospace" font-size="12" fill="#3B4A54">{k//1000}.000 km</text>')
     if sel:
-        h = sel['az']; R = 430; w = 9 * math.pi / 180; t = (h - 90) * math.pi / 180
-        p1 = (440 + R * math.cos(t - w), 440 + R * math.sin(t - w)); p2 = (440 + R * math.cos(t + w), 440 + R * math.sin(t + w))
+        hh = sel['az']; R = 430; wd = 9 * math.pi / 180; t = (hh - 90) * math.pi / 180
+        p1 = (440 + R * math.cos(t - wd), 440 + R * math.sin(t - wd)); p2 = (440 + R * math.cos(t + wd), 440 + R * math.sin(t + wd))
         out.append(f'<path d="M440 440 L{p1[0]:.1f} {p1[1]:.1f} A430 430 0 0 1 {p2[0]:.1f} {p2[1]:.1f} Z" fill="url(#bg)"/>')
         out.append(f'<line x1="440" y1="440" x2="{440 + R*math.cos(t):.1f}" y2="{440 + R*math.sin(t):.1f}" stroke="#C8312B" stroke-width="1.5"/>')
-    for p in PINS:
-        rr = 4 + min(len(p['aw']), 8) * .6
+    tips = []
+    pins = [p for p in PINS if (only is None or p['ct'] == only)]
+    for p in pins:
+        i = PINS.index(p)
+        rr = (4 + min(len(p['aw']), 8) * .6) * (1 if not vb else max(sc * 1.25, .3))
         on = sel is not None and p['name'] == sel['name']
-        tip = f'{p["_lab"]} · {len(p["aw"])}'
-        c = f'<circle class="p" cx="{p["x"]}" cy="{p["y"]}" r="{rr:.1f}"/>'
-        if links:
-            out.append(f'<a href="{root}country/{PSLUG[p["name"]]}.html" class="{"on" if on else ""}"><title>{E(tip)}</title>{c}</a>')
-        else:
-            out.append(c)
+        out.append(f'<a href="{root}country/{PSLUG[p["name"]]}.html" class="k{i}{" on" if on else ""}"><title>{E(p["_lab"])}</title>'
+                   f'<circle class="hit" cx="{p["x"]}" cy="{p["y"]}" r="{max(rr + 7*sc*(1.6 if vb else 1), rr*1.8):.1f}"/><circle class="p" cx="{p["x"]}" cy="{p["y"]}" r="{rr:.1f}" style="stroke-width:{1.2*sc*(1.4 if vb else 1):.2f}"/></a>')
+        fs = 15 * sc * (1.5 if vb else 1)
+        ty = p['y'] - rr - 6 * sc * (2 if vb else 1)
+        anchor = 'end' if p['x'] > x0 + w * .8 else ('start' if p['x'] < x0 + w * .2 else 'middle')
+        tips.append(f'<g class="tip t{i}"><text x="{p["x"]}" y="{ty:.1f}" text-anchor="{anchor}" font-size="{fs:.1f}" stroke-width="{4*sc*(2 if vb else 1):.1f}">{E(p["_lab"])} · {len(p["aw"])}</text></g>')
     if sel:
         out.append(f'<circle cx="{sel["x"]}" cy="{sel["y"]}" r="13" fill="none" stroke="#1E2A32" stroke-width="2"/>')
-    out.append('<circle cx="440" cy="440" r="7" fill="#1E2A32"/><circle cx="440" cy="440" r="14" fill="none" stroke="#1E2A32" stroke-opacity=".4"/></svg>')
+    out.append('<circle cx="440" cy="440" r="7" fill="#1E2A32"/><circle cx="440" cy="440" r="14" fill="none" stroke="#1E2A32" stroke-opacity=".4"/>')
+    out.append(''.join(tips) + '</svg>')
     return ''.join(out)
 
 
@@ -236,19 +253,37 @@ def build(L):
     for p in PINS: p['_lab'] = pn(p, L)
     # ---------- mapa ----------
     root = ''
-    byh = sorted(PINS, key=lambda p: (p['az'], pn(p, L)))
-    rows = ''.join(f'<a class="prow" href="country/{PSLUG[p["name"]]}.html"><span class="mono">{p["az"]:03d}°</span><b>{E(pn(p, L))}</b><span class="mono">{len(p["aw"])}</span></a>' for p in byh)
     cnt = {c: [0, 0] for c in CT}
     for p in PINS:
         if p['ct'] in cnt: cnt[p['ct']][0] += 1; cnt[p['ct']][1] += len(p['aw'])
     mx = max(v[1] for v in cnt.values())
+    det = ''
+    for c in sorted(CT, key=lambda c: -cnt[c][0]):
+        ps = sorted([p for p in PINS if p['ct'] == c], key=lambda p: (p['az'], pn(p, L)))
+        rows = ''.join(f'<a class="prow" href="country/{PSLUG[p["name"]]}.html"><span class="mono">{p["az"]:03d}°</span><b>{E(pn(p, L))}</b><span class="mono">{len(p["aw"])}</span></a>' for p in ps)
+        det += f'<details><summary>{E(CTL(c, L))}<span>{len(ps)}</span></summary>{rows}</details>'
     bars = ''.join(f'<div class="bar"><div><a href="collection/c-{slug(CTE[c])}-1.html">{E(CTL(c, L))}</a><span class="mono">{v[0]} {t["countries"]} · {v[1]}</span></div><i><b style="width:{v[1]/mx*100:.1f}%"></b></i></div>' for c, v in cnt.items())
     far = ''.join(f'<a href="country/{PSLUG[p["name"]]}.html"><span class="mono">{num(p["km"], L)} km</span>{E(pn(p, L))}</a>' for p in sorted(PINS, key=lambda p: -p['km'])[:6])
-    body = f'''<div class="mapgrid"><div><div class="lab">{t["byHdg"]} · {len(PINS)}</div><div class="plist" style="margin-top:10px">{rows}</div></div>
-<div class="mapbox">{mapsvg(root)}</div>
+    peek = ''.join(f'<a href="award/{k}.html" title="{E(BYK[k]["nm"])}"><div class="mat">{thumb(BYK[k], BYK[k]["ti"], root, lazy=False)}</div></a>' for k in WALLK[:3])
+    farkm = max(p['km'] for p in PINS)
+    band = f'''<section class="band"><div><h2>{t["bandT"]}</h2><div class="nums"><div><b>{len(IT)}</b><span>{t["nAw"]}</span></div><div><b>{len(PINS)}</b><span>{t["nCt"]}</span></div><div><b>6</b><span>{t["nCo"]}</span></div><div><b>{num(farkm, L)} km</b><span>{t["nFar"]}</span></div></div></div>
+<div class="peek">{peek}</div><a class="seeh" href="hall.html" style="grid-column:1/-1;justify-self:end">{t["seeHall"]}</a></section>'''
+    body = f'''{band}<div class="mapgrid"><div><div class="lab">{t["byCont"]} · {len(PINS)}</div><div class="plist" style="margin-top:10px">{det}</div></div>
+<div class="mapbox">{mapsvg(root)}<a class="btn zoom" href="europe.html">⊕ {t["zoomEu"]}</a></div>
 <aside><div class="lab">{t["from_"]}</div><div class="big">{len(PINS)} {t["countries"]}</div><p class="sub" style="font-size:14px">{t["hint"]}</p>{bars}
 <div class="lab" style="margin-top:24px">{t["farthest"]}</div><div class="far">{far}</div></aside></div>'''
     write(L, 'index.html', page(L, 'index.html', 'map', t['title'], body, 0))
+
+    # ---------- Europa ampliada ----------
+    eu = [p for p in PINS if p['ct'] == 'Europa']
+    xs = [p['x'] for p in eu]; ys = [p['y'] for p in eu]
+    pad = 14; bx0, by0, bx1, by1 = min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
+    side = max(bx1 - bx0, by1 - by0); cx, cy = (bx0 + bx1) / 2, (by0 + by1) / 2
+    vb = (cx - side / 2, cy - side / 2, side, side)
+    rows = ''.join(f'<a class="prow" href="country/{PSLUG[p["name"]]}.html"><span class="mono">{p["az"]:03d}°</span><b>{E(pn(p, L))}</b><span class="mono">{len(p["aw"])}</span></a>' for p in sorted(eu, key=lambda p: pn(p, L)))
+    body = f'''<a class="crumb" href="index.html">{t["back"]}</a><div class="cty eu" style="margin-top:12px"><div>{mapsvg(root, vb=vb, only='Europa')}</div>
+<div><div class="lab">{len(eu)} {t["countries"]}</div><h1>{t["euT"]}</h1><p class="sub">{t["hint"]}</p><div class="plist" style="columns:2;column-gap:18px">{rows}</div></div></div>'''
+    write(L, 'europe.html', page(L, 'europe.html', 'map', f'{t["euT"]} — PU2BRU', body, 0))
 
     # ---------- países ----------
     root = '../'
@@ -279,9 +314,12 @@ def build(L):
     groups += [(f'k-{slug(c)}', c, [it for it in ORDER if it['c'] == c]) for c in CO]
     groups += [(f'c-{slug(CTE[c])}', CTL(c, L), [it for it in ORDER if it.get('ct') == c]) for c in CT]
     groups += [('c-none', t['noC'], [it for it in ORDER if not it.get('ct')])]
+    srt = [('az', t['az'], sorted(IT, key=lambda it: (it.get('nm') or it['a']).lower())),
+           ('recent', t['recent'], sorted(IT, key=lambda it: it.get('d2') or it.get('dt') or '', reverse=True))]
 
     def filt(cur):
-        a = f'<div class="filters"><span class="lab">{t["clubs"]}</span><a class="chip {"on" if cur == "all" else ""}" href="all-1.html">{t["all"]}<small>{len(ORDER)}</small></a>'
+        a = f'<div class="filters"><span class="lab">{t["sort"]}</span><a class="chip {"on" if cur == "all" else ""}" href="all-1.html">{t["byClub"]}</a><a class="chip {"on" if cur == "az" else ""}" href="az-1.html">{t["az"]}</a><a class="chip {"on" if cur == "recent" else ""}" href="recent-1.html">{t["recent"]}</a></div>'
+        a += f'<div class="filters"><span class="lab">{t["clubs"]}</span><a class="chip {"on" if cur in ("all", "az", "recent") else ""}" href="all-1.html">{t["all"]}<small>{len(ORDER)}</small></a>'
         for g, lab, its in groups[1:11]:
             a += f'<a class="chip {"on" if cur == g else ""}" href="{g}-1.html">{E(lab)}<small>{len(its)}</small></a>'
         a += f'</div><div class="filters"><span class="lab">{t["conts"]}</span>'
@@ -289,7 +327,7 @@ def build(L):
             a += f'<a class="chip {"on" if cur == g else ""}" href="{g}-1.html">{E(lab)}<small>{len(its)}</small></a>'
         return a + '</div>'
 
-    for g, lab, its in groups:
+    for g, lab, its in groups + srt:
         n = max(1, math.ceil(len(its) / PER))
         for pg in range(1, n + 1):
             chunk = its[(pg - 1) * PER: pg * PER]
@@ -298,7 +336,7 @@ def build(L):
                 pager = '<div class="pager">' + (f'<a href="{g}-{pg-1}.html">{t["prev"]}</a>' if pg > 1 else '')
                 pager += ''.join(f'<span>{i}</span>' if i == pg else f'<a href="{g}-{i}.html">{i}</a>' for i in range(1, n + 1))
                 pager += (f'<a href="{g}-{pg+1}.html">{t["next"]}</a>' if pg < n else '') + '</div>'
-            body = (f'<h1>{t["coll"]}</h1><p class="sub">{len(its)} {t["shown"]}{" · " + E(lab) if g != "all" else ""}{f" · {t["page"]} {pg}/{n}" if n > 1 else ""}</p>'
+            body = (f'<h1>{t["coll"]}</h1><p class="sub">{len(its)} {t["shown"]}{" · " + E(lab) if g not in ("all",) else ""}{f" · {t["page"]} {pg}/{n}" if n > 1 else ""}</p>'
                     f'{filt(g)}<div class="cards" style="margin-top:18px">{"".join(card(it, L, root) for it in chunk)}</div>{pager}')
             write(L, f'collection/{g}-{pg}.html', page(L, f'collection/{g}-{pg}.html', 'coll', f'{t["coll"]} — PU2BRU', body, 1))
     shutil.copy(os.path.join(OUT, L, 'collection/all-1.html'), os.path.join(OUT, L, 'collection/index.html'))
@@ -314,7 +352,7 @@ def build(L):
             meta = ' · '.join(x for x in [fd(d, L), (f'#{no}' if no else '')] if x)
             stage += (f'<div class="lv{" top" if j == it["ti"] else ""}" id="l{j}">{thumb(it, j, root, lazy=False)}'
                       f'<div class="cap"><b>{E(LV(lab, L))}</b><span class="mono">{E(meta)}</span></div></div>')
-            lvs += f'<a href="#l{j}">{thumb(it, j, root)}<div class="t"><b>{E(LV(lab, L))}</b>{E(fd(d, L))}</div></a>'
+            lvs += f'<a href="#l{j}" class="lvl{j}">{thumb(it, j, root)}<div class="t"><b>{E(LV(lab, L))}</b>{E(fd(d, L))}</div></a>'
         if len(dated) > 1:
             story = t['story'].format(n=n, a=fd(it.get('d1'), L), b=fd(it.get('d2'), L))
         elif dated:
@@ -322,10 +360,11 @@ def build(L):
         else:
             story = ''
         span = f'{fd(it.get("d1"), L)} – {fd(it.get("d2"), L)}' if it.get('d1') and it.get('d2') and it['d1'] != it['d2'] else fd(it.get('d1') or it.get('dt'), L)
-        facts = [(t['kCountry'], pn(p, L) if p else (fx(it, 'p', L) or '—')), (t['kCont'], CTL(it.get('ct'), L) if it.get('ct') else '—'),
-                 (t['kHdg'], f'{p["az"]:03d}° {dirn(p["az"], L)}' if p else '—'), (t['kDist'], f'{num(p["km"], L)} km' if p else '—'),
-                 (t['kTop'], LV(it.get('top') or '—', L)), (t['certs'], str(n)), (t['kPeriod'], span or '—'), (t['kMode'], ML(it.get('m') or '—', L))]
-        fh = ''.join(f'<div><span class="lab" style="font-size:10px">{E(a)}</span><b>{E(b)}</b></div>' for a, b in facts)
+        facts = [(t['kCountry'], pn(p, L) if p else (fx(it, 'p', L) or t['world'])), (t['kCont'], CTL(it.get('ct'), L) if it.get('ct') else ''),
+                 (t['kHdg'], f'{p["az"]:03d}° {dirn(p["az"], L)}' if p else ''), (t['kDist'], f'{num(p["km"], L)} km' if p else ''),
+                 (t['kTop'], LV(it.get('top') or '', L)), (t['certs'], str(n)), (t['kPeriod'], span or ''), (t['kMode'], ML(it.get('m') or '', L))]
+        facts = [(a_, b_) for a_, b_ in facts if b_]
+        fh = ''.join(f'<div><span class="lab">{E(a)}</span><b>{E(b)}</b></div>' for a, b in facts)
         why = f'<div class="why"><div class="lab">★ {t["why"]}</div>{E(fx(it, "x", L))}</div>' if k in WALLK else ''
         more = ''
         if p:
@@ -336,17 +375,21 @@ def build(L):
         desc = fx(it, 'd', L)
         xtxt = fx(it, 'x', L) if k not in WALLK else ''
         site = f'<p><a class="full" href="{E(it["site"])}" target="_blank" rel="noopener">{t["site"]}</a></p>' if it.get('site') else ''
-        body = f'''<a class="crumb" href="../collection/k-{slug(it["c"])}-1.html">‹ {E(NAMES.get(it["c"], it["c"]))}</a>
+        sel_css = ''.join(f'.award:has(#l{j}:target) .lvl{j}{{outline:3px solid var(--ipe);outline-offset:-1px}}' for j in range(n))
+        sel_css += f'.award:not(:has(.lv:target)) .lvl{it["ti"]}{{outline:3px solid var(--ipe);outline-offset:-1px}}'
+        crumbs = (f'<a class="crumb" href="../country/{PSLUG[p["name"]]}.html">‹ {E(pn(p, L))}</a> <span class="crumb">·</span> ' if p else '') + f'<a class="crumb" href="../collection/k-{slug(it["c"])}-1.html">{"" if p else "‹ "}{E(NAMES.get(it["c"], it["c"]))}</a>'
+        body = f'''<style>{sel_css}</style>{crumbs}
 <div class="award" style="margin-top:12px"><div><div class="stage">{stage}</div>{f'<div class="lab" style="margin-top:16px">{t["levels"]} · {n} — {t["tapLv"]}</div><div class="lvs">{lvs}</div>' if n > 1 else ''}</div>
 <div><div class="lab">{E(it["c"])} · {E(it["a"])}</div><h1>{E(it.get("nm") or it["a"])}</h1><p class="sub">{E(desc)}</p>{f'<p>{E(xtxt)}</p>' if xtxt else ''}
 <p class="mono" style="font-size:13px;color:var(--soft)">{E(story)}</p>{why}<div class="facts">{fh}</div>{site}</div></div>{more}
 <div class="navab"><a class="btn" href="{pv["k"]}.html">{t["prevA"]}</a><a class="btn" href="{nx["k"]}.html">{t["nextA"]}</a></div>'''
-        write(L, f'award/{k}.html', page(L, f'award/{k}.html', 'coll', f'{it.get("nm") or it["a"]} — PU2BRU', body, 1))
+        write(L, f'award/{k}.html', page(L, f'award/{k}.html', '', f'{it.get("nm") or it["a"]} — PU2BRU', body, 1))
 
 
 if os.path.isdir(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
-open(os.path.join(OUT, 'q.css'), 'w').write(CSS)
+TIPCSS = ''.join(f'.az:has(.k{i}:hover) .t{i},.az:has(.k{i}:focus) .t{i},.az:has(.k{i}.on) .t{i}{{opacity:1}}' for i in range(len(PINS)))
+open(os.path.join(OUT, 'q.css'), 'w').write(CSS + TIPCSS)
 open(os.path.join(OUT, 'index.html'), 'w').write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=en/index.html"><a href="en/index.html">PU2BRU</a>')
 for L in ('en', 'pt'): build(L)
 print(sum(len(f) for _, _, f in os.walk(OUT)), 'arquivos')
