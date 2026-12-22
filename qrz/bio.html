@@ -1,7 +1,7 @@
 <style>
 .pb-guard{display:block}
-.pb{--ink:#1E2A32;--soft:#3B4A54;--mute:#55646E;--line:#DCE3E6;--line2:#C3CFD5;--ipe:#C8312B;--ipeT:#A72720;--paper:#fff;--bg:#FBFAF7;--wall:#ECE6DA;
- font:15px/1.5 'Space Grotesk',Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg);text-align:left;margin:0;position:relative;min-height:100vh}
+.pb{--ink:#1E2A32;--soft:#3B4A54;--mute:#55646E;--line:#DCE3E6;--line2:#C3CFD5;--ipe:#C8312B;--ipeT:#A72720;--paper:#fff;--bg:#fff;--wall:#ECE6DA;
+ font:15px/1.5 'Space Grotesk',Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg);text-align:left;margin:0;position:relative}
 .pb *{box-sizing:border-box}.pb p{margin:0}.pb h3{margin:0}
 .pb a{color:inherit!important;text-decoration:none!important}
 .pb img{border:0!important;max-width:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important}
@@ -41,7 +41,7 @@
 .pb-hero-f{grid-column:span 2;grid-row:span 2}.pb-wall .pb-f:nth-last-child(2){grid-column:2}
 .pb-plq{display:block;margin:9px auto 0;background:linear-gradient(#D8BD7E,#B99A55);color:#3A2C12;font-size:11px;text-align:center;padding:3px 6px;width:max-content;max-width:100%}
 .pb-plq b{margin-right:5px;letter-spacing:.06em}
-.pb-hd{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ipe);padding:20px}
+.pb-hd{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px;background:#FBFAF7;border:1px solid var(--line);border-top:4px solid var(--ipe);padding:20px}
 .pb-hd h3{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:2px 0 8px}
 .pb-why{background:#FBF4E6;padding:9px 12px;margin-top:12px!important;font-size:14px}
 .pb-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:14px}.pb-facts small{display:block;font:700 10.5px 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.pb-facts b{font-weight:500}
@@ -88,7 +88,7 @@
 @media (max-width:720px){.pb-wall{grid-template-columns:repeat(2,1fr)}.pb-wall .pb-f:nth-last-child(2){grid-column:auto}.pb-hd{grid-template-columns:1fr}.pb-lvs{grid-template-columns:repeat(3,1fr)}
  .pb-mapwrap{grid-template-columns:1fr}.pb-grid{grid-template-columns:repeat(2,1fr)}.pb-stats{grid-template-columns:repeat(2,auto)}.pb-cty ul,.pb-wl{columns:1}}
 /* telas de toque: o QRZ encolhe a página inteira no celular */
-@media (pointer:coarse) and (min-width:600px){.pb{zoom:1.9;min-height:0}}
+@media (pointer:coarse) and (min-width:600px){.pb{zoom:1.9}}
 @media (pointer:coarse){.pb-p1 .pb-intro,.pb-wall,.pb-hd{display:none!important}.pb-hmob{display:block}.pb-tabs{display:grid;grid-template-columns:1fr 1fr;padding:0 8px}.pb-tabs label{text-align:center}.pb-wall{grid-template-columns:repeat(2,1fr)}.pb-wall .pb-f:nth-last-child(2){grid-column:auto}.pb-hd{grid-template-columns:1fr}.pb-lvs{grid-template-columns:repeat(3,1fr)}
  .pb-mapwrap{grid-template-columns:1fr}.pb-grid{grid-template-columns:repeat(2,1fr)}.pb-stats{grid-template-columns:repeat(2,auto)}.pb-cty ul,.pb-wl{columns:1}
  .pb-dot{pointer-events:none}.pb-tabs label{padding:14px 12px}.pb-call{font-size:38px}}
