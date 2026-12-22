@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Prévia da biografia QRZ</title></head><body style="margin:0;background:#eef1f5"><div style="max-width:780px;margin:20px auto;background:#fff;padding:5px"><style>
 .pb-guard{display:block}
 .pb{--ink:#1E2A32;--soft:#3B4A54;--mute:#55646E;--line:#DCE3E6;--line2:#C3CFD5;--ipe:#C8312B;--ipeT:#A72720;--paper:#fff;--bg:#FBFAF7;--wall:#ECE6DA;
- font:15px/1.5 'Space Grotesk',Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg);text-align:left;margin:0;position:relative}
+ font:15px/1.5 'Space Grotesk',Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg);text-align:left;margin:0;position:relative;min-height:100vh}
 .pb *{box-sizing:border-box}.pb p{margin:0}.pb h3{margin:0}
 .pb a{color:inherit!important;text-decoration:none!important}
 .pb img{border:0!important;max-width:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important}
@@ -88,7 +88,7 @@
 @media (max-width:720px){.pb-wall{grid-template-columns:repeat(2,1fr)}.pb-wall .pb-f:nth-last-child(2){grid-column:auto}.pb-hd{grid-template-columns:1fr}.pb-lvs{grid-template-columns:repeat(3,1fr)}
  .pb-mapwrap{grid-template-columns:1fr}.pb-grid{grid-template-columns:repeat(2,1fr)}.pb-stats{grid-template-columns:repeat(2,auto)}.pb-cty ul,.pb-wl{columns:1}}
 /* telas de toque: o QRZ encolhe a página inteira no celular */
-@media (pointer:coarse) and (min-width:600px){.pb{zoom:1.9}}
+@media (pointer:coarse) and (min-width:600px){.pb{zoom:1.9;min-height:0}}
 @media (pointer:coarse){.pb-p1 .pb-intro,.pb-wall,.pb-hd{display:none!important}.pb-hmob{display:block}.pb-tabs{display:grid;grid-template-columns:1fr 1fr;padding:0 8px}.pb-tabs label{text-align:center}.pb-wall{grid-template-columns:repeat(2,1fr)}.pb-wall .pb-f:nth-last-child(2){grid-column:auto}.pb-hd{grid-template-columns:1fr}.pb-lvs{grid-template-columns:repeat(3,1fr)}
  .pb-mapwrap{grid-template-columns:1fr}.pb-grid{grid-template-columns:repeat(2,1fr)}.pb-stats{grid-template-columns:repeat(2,auto)}.pb-cty ul,.pb-wl{columns:1}
  .pb-dot{pointer-events:none}.pb-tabs label{padding:14px 12px}.pb-call{font-size:38px}}
